@@ -8,7 +8,7 @@
 :root{
   --ground:#F3E4D6; --panel:#F8EEE4; --line:#E2CDBA; --ink:#2B1B17; --mute:#7A6458;
   --party:#2E3A66; --ally:#3E6B6A; --foe:#B4463E; --neutral:#C99A4A; --gold:#E8C15A; --hpbar:#5C7F4F; --hplow:#DD8E73; --track:#E9D8C8;
-  --mapbg:#2F5352;
+  --mapbg:#3A332D;   /* Dec 11: warm dark umber frame (was teal green; Thanawat wanted it less distracting, not green) */
   --display:"Bree Serif",Georgia,serif; --body:"Nunito","Segoe UI",system-ui,sans-serif;
   color-scheme:light;
 }
@@ -74,9 +74,20 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,4vw,2.4rem)
 .main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
 @media (max-width:920px){.main{grid-template-columns:minmax(0,1fr)}}
 .mapcol{display:grid;gap:8px;min-width:0}
+.rulerbtn{margin-left:auto}
 .sqbar{margin:0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;color:var(--mute);font-size:.92rem}
 .sqname{font:800 1rem var(--body);background:var(--ink);color:var(--gold);border-radius:999px;padding:2px 12px}
-.mapbox{overflow-x:auto;background:var(--mapbg);border-radius:18px;padding:10px;-webkit-overflow-scrolling:touch}
+.reachbar{margin:0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:.92rem}
+.reachbar[hidden]{display:none}
+.rk{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.rk.mv{background:color-mix(in srgb,#7CD0FF 55%,var(--mapbg));border:2px solid #7CD0FF}
+.rk.sp{background:color-mix(in srgb,#D9B8FF 45%,var(--mapbg));border:1.8px dashed #EBDDFF}
+.legend .rk{width:22px;height:22px;flex:none;margin:0;box-sizing:border-box}
+.rktog .rkdot{transform-box:fill-box;transform-origin:center;transition:transform .15s,stroke-opacity .15s}
+.rktog:hover .rkdot,.rktog:focus-visible .rkdot{transform:scale(1.7);stroke-opacity:.95}
+.rktog:focus{outline:none}
+.rkbtn{font:700 .85rem var(--body);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer}
+.mapbox{overflow-x:auto;background:var(--mapbg);border-radius:18px;padding:10px;-webkit-overflow-scrolling:touch;box-shadow:inset 0 0 28px rgba(11,7,6,.45)}
 svg#map{cursor:crosshair;display:block;width:100%;min-width:780px;height:auto;touch-action:manipulation;user-select:none;border-radius:8px}
 aside{display:grid;gap:14px;min-width:0}
 .card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px;min-width:0}
@@ -100,6 +111,15 @@ aside{display:grid;gap:14px;min-width:0}
 .sheetbtn{font:800 .9rem var(--body);background:var(--ally);color:#fff;border:0;border-radius:999px;padding:8px 18px;cursor:pointer}
 dialog#sheet{border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:22px;width:min(560px,calc(100vw - 24px));max-height:min(88vh,860px);box-shadow:0 18px 60px rgba(0,0,0,.45)}
 dialog#sheet::backdrop{background:rgba(30,20,16,.55)}
+/* Full picture viewer (Dec 1): tap the panel portrait to see the whole figure */
+.shhead button.pic{padding:0;cursor:zoom-in;font:inherit;color:inherit}
+.shhead button.pic:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+dialog#figview{border:0;padding:0;background:transparent;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);overflow:visible}
+dialog#figview::backdrop{background:rgba(12,8,6,.88)}
+#figview figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:zoom-out}
+#figview img{display:block;max-width:calc(100vw - 24px);max-height:calc(100vh - 80px);width:auto;height:auto;border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.6)}
+#figview figcaption{color:#f4ead8;font-weight:700;font-size:.95rem;text-align:center}
+#figview .x{position:absolute;top:-6px;right:-6px;width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(20,14,10,.75);color:#fff;font:800 1.1rem system-ui,sans-serif;cursor:pointer}
 @media (max-width:620px){dialog#sheet{width:100vw;max-width:100vw;max-height:88vh;margin:auto 0 0;border-radius:22px 22px 0 0}}
 .sh{display:flex;flex-direction:column;max-height:inherit;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .shhead{display:flex;gap:14px;align-items:center;padding:16px 16px 10px;border-bottom:2px solid var(--line)}
@@ -133,6 +153,7 @@ dialog#sheet::backdrop{background:rgba(30,20,16,.55)}
 .it .use{font-size:.78rem;font-weight:800;color:var(--ally);font-variant-numeric:tabular-nums}
 .it .use.out{color:var(--foe)}
 .it p{margin:0;padding:0 12px 10px;color:var(--mute);font-size:.9rem}
+.jch{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:12px 2px 4px}
 .now-fx{display:grid;gap:6px}
 .now-fx .it{border-left:5px solid var(--ally)}
 .now-fx .it.c{border-left-color:#B4463E}
@@ -166,6 +187,26 @@ dialog#sheet::backdrop{background:rgba(30,20,16,.55)}
 @keyframes halo{0%,100%{opacity:.9}50%{opacity:.35}}
 .halo{animation:halo 1.8s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.hovname{position:fixed;z-index:50;pointer-events:none;background:#2B1B17;color:#F8EEE4;font:800 .9rem Nunito,system-ui,sans-serif;padding:5px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.35);white-space:nowrap;transform:translate(-50%,-100%);opacity:0;transition:opacity .15s}
+.hovname.on{opacity:1}
+/* level tabs (Dec 10): one per level, with the faces of who is there */
+.lvtabs{display:flex;flex-wrap:wrap;gap:8px;padding:2px 2px 0}
+.lvtabs[hidden]{display:none}
+.lvtab{flex:none;display:flex;align-items:center;gap:10px;font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:16px 16px 6px 6px;padding:6px 12px 6px 14px;cursor:pointer;text-align:left}
+.lvtab[aria-selected="true"]{background:var(--mapbg);border-color:var(--mapbg);color:#F3E4D6}
+.lvtab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.lvn{display:grid;line-height:1.15}.lvn b{font:800 .95rem var(--body)}.lvn small{font-size:.72rem;opacity:.75}
+.lvfaces{display:flex;align-items:center}
+.lvface{width:30px;height:30px;border-radius:50%;overflow:hidden;border:2.5px solid var(--side);margin-left:-7px;background:var(--line);display:grid;place-items:center;font:800 .62rem var(--body);box-shadow:0 0 0 1.5px var(--panel)}
+.lvface:first-child{margin-left:0}
+.lvface img{width:100%;height:100%;object-fit:cover;display:block}
+.lvface.now{border-color:var(--gold);box-shadow:0 0 0 2.5px color-mix(in srgb,var(--gold) 55%,transparent)}
+.lvmore{font:800 .72rem var(--body);margin-left:4px;opacity:.8}
+.lvempty{font-size:.75rem;opacity:.6;font-style:italic}
+.lvlink:focus{outline:none}.lvlink:hover rect:nth-child(2),.lvlink:focus-visible rect:nth-child(2){fill:#F6D77E}
+/* Dec 11 (Thanawat): Open journal is a quiet parchment button, not teal green */
+.sheetbtn.jbtn{background:var(--track);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.sheetbtn.jbtn:hover{background:var(--line)}
 </style>
 
 <div class="wrap">
@@ -176,8 +217,9 @@ dialog#sheet::backdrop{background:rgba(30,20,16,.55)}
   </header>
   <div class="striplabel label" id="striplabel"></div><div class="strip" id="strip" aria-label="Turn order"></div>
   <div class="main">
-    <div class="mapcol"><div class="mapbox"><svg id="map" xmlns="http://www.w3.org/2000/svg"></svg></div>
-      <p class="sqbar"><span class="sqname" id="sqname">Tap a square</span><span id="sqinfo">to see its name, like C10, then use it in your orders, like "I move to C10".</span></p></div>
+    <div class="mapcol"><div class="lvtabs" id="lvtabs" role="tablist" aria-label="Levels" hidden></div>
+      <p class="sqbar"><span class="sqname" id="sqname">Tap a square</span><span id="sqinfo">to see its name, like C10, then use it in your orders, like "I move to C10".</span><button type="button" class="rkbtn rulerbtn" id="rulerbtn" aria-pressed="false">🔠 Show grid letters</button></p><div class="mapbox"><svg id="map" xmlns="http://www.w3.org/2000/svg"></svg></div>
+      <p class="reachbar" id="reachbar" hidden></p></div>
     <aside>
       <div class="card jcard" id="jcard" hidden></div>
       <div class="card"><span class="label">Terrain · each square is 5 ft</span><div class="legend" id="legend"></div></div>
@@ -185,20 +227,47 @@ dialog#sheet::backdrop{background:rgba(30,20,16,.55)}
   </div>
 </div>
 <dialog id="sheet" aria-label="Character sheet"><div class="sh" id="sh"></div></dialog>
+<dialog id="figview" aria-label="Full picture"><figure><img id="figimg" alt=""><figcaption id="figcap"></figcaption></figure><button class="x" aria-label="Close">✕</button></dialog>
 
 <script>
 /* ---------- table state: the DM edits this block each round ---------- */
 const STATE = __STATE__;
 const FACE = __FACE__;   // tight face crops for map tokens
 const PORT = __PORT__;   // full portrait circles for the strip and spotlight
+const FULL = __FULL__;   // whole, uncropped figure per img: shown when the panel portrait is tapped (Dec 1)
+function showFull(src, name) {
+  const v = document.getElementById('figview'), i = document.getElementById('figimg');
+  i.src = src; i.alt = name || ''; document.getElementById('figcap').textContent = name || '';
+  if (!v.open) v.showModal();
+}
+document.addEventListener('DOMContentLoaded', () => { const v = document.getElementById('figview'); if (v) v.onclick = () => v.close(); });
 const JOURNAL = __JOURNAL__; // quest journal from journal.json (what the hero knows)
 const SCENE = __SCENE__;     // scene image shown above the title
 const PARTY = __PARTY__; // character panels from party.json (spells, abilities, gear, inventory)
 /* --------------------------------------------------------------------- */
-const T = STATE.terrain, M = STATE.map, R = M.length, Cn = M[0].length, Z = 44;
+// Levels (Thanawat, Dec 10): a cellar, an upper floor or a roof is its own level, shown as a tab above the map, each
+// with its own grid and square names. The top-level map is the main level ("level_name", default "Ground"); STATE.levels
+// lists the others ({id, name, tag, icon, z, map, terrain, labels, sections, links}). A token's "level" names its level
+// (missing = main). "links" on a level are stair / ladder / chute markers: {x, y, to, tx, ty}; tapping one switches level.
+// Single-level maps (no "levels") look and work exactly as before.
+const MAIN_LV = {id:'main', name:STATE.level_name || 'Ground', tag:STATE.level_tag, icon:STATE.level_icon, z:STATE.level_z || 0, map:STATE.map, labels:STATE.labels, sections:STATE.sections, links:STATE.links};
+const LEVELS = [MAIN_LV, ...(STATE.levels || [])], MULTI = LEVELS.length > 1;
+const lvById = Object.fromEntries(LEVELS.map(l => [l.id, l]));
+const T = Object.assign({}, STATE.terrain, ...LEVELS.slice(1).map(l => l.terrain || {})), Z = 44;
+let LVL = MAIN_LV, M = STATE.map, R = M.length, Cn = M[0].length;
+const lvOf = t => (MULTI && t.level && lvById[t.level]) ? t.level : 'main';
+const onLv = t => lvOf(t) === LVL.id;
+const lvTag = l => MULTI ? (l.tag || l.name) + ' ' : '';   // "Cellar C4"; plain "C4" on a single-level map
+const lvDown = (a, b) => (b.z ?? 0) !== (a.z ?? 0) ? (b.z ?? 0) < (a.z ?? 0) : LEVELS.indexOf(b) > LEVELS.indexOf(a);   // is b below a?
 const svg = document.getElementById('map'), NS = 'http://www.w3.org/2000/svg';
-const MG = Z*.6;   // ruler margin: column letters on top, row numbers on the left
-svg.setAttribute('viewBox', `${-MG} ${-MG} ${Cn*Z+MG} ${R*Z+MG}`);
+// Grid letters (Thanawat, Dec 11): the A, B, C / 1, 2, 3 ruler is hidden by default; the "Show grid letters" button
+// toggles it (remembered in this browser). Tapping a square still shows its name either way.
+let RULER = false; try { RULER = localStorage.getItem('dndRuler') === '1'; } catch (e) {}
+let MG = RULER ? Z*.6 : Z*.12;   // ruler margin: column letters on top, row numbers on the left
+// Extended maps (Dec 2) keep squares tappable (about 30 px each) and open scrolled to whoever is acting / selected
+function scrollToTok(t) { const box = svg.parentElement;
+  if (t && t.x !== undefined && onLv(t) && box.scrollWidth > box.clientWidth) box.scrollLeft = Math.max(0, (t.x + .5 + .6) / (Cn + .6) * box.scrollWidth - box.clientWidth / 2); else box.scrollLeft = 0; }
+window.addEventListener('load', () => scrollToTok((STATE.tokens || []).find(t => t.id === (STATE.active || STATE.selected))));
 const el = (n, a, p=svg) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
 const tokens = STATE.tokens, byId = Object.fromEntries(tokens.map(t => [t.id, t]));
 // Scene map: "mode": "combat" (turn order, round, whose turn) or "explore" (no turn order: the strip becomes a plain party row)
@@ -216,12 +285,185 @@ const KIND = {party:['⭐ Party', '#2E3A66'], ally:['🤝 Ally', '#3E6B6A'], foe
 const sideCol = t => 'var(--' + kind(t) + ')';
 const colName = x => (x >= 26 ? String.fromCharCode(64 + Math.floor(x/26)) : '') + String.fromCharCode(65 + x%26);
 const sq = (x, y) => colName(x) + (y + 1);   // e.g. C10: column letter, then row number
+const sqOf = t => lvTag(lvById[lvOf(t)]) + sq(t.x, t.y);   // with its level on a multi-level map: "Cellar C4"
 const WORDS = ['Unhurt', 'Scratched', 'Bloodied', 'Badly hurt', 'Down'];
 
+// ── Tile look (Thanawat, Dec 11): reusable textures, light and shadow, seeded per-square variation. ──────────────────
+// All of it lives here in the template, so a story post still sends only its small state; nothing is added per post.
+// 1. Textures: each terrain gets a material (cobble, stone, wood, roof, water, marsh, grass, foliage, earth, sand, snow,
+//    rubble, web, plain), guessed from its mark and name, or set with "tex" on the terrain ("tex": "none" turns it off).
+//    Each material is ONE small SVG pattern made once per tile size and reused by every square (and the legend swatch).
+// 2. Light and shadow: walls ("block" squares and one-sided walls) cast a soft shadow onto the squares south and east
+//    of them; block tiles get a raised top-left light; a vignette darkens the map edges; tokens get a drop shadow.
+// 3. Seeded variation: each square's name (and level) picks its own crack, knot, pebble, tuft or glint, and a faint
+//    lighter/darker cast, so floors stop looking copy-pasted. Same square = same look on every rebuild.
+const DEFS = (() => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('aria-hidden', 'true');
+  s.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; document.body.appendChild(s); const d = el('defs', {}, s);
+  const lin = (id, a, stops) => { const g = el('linearGradient', {id, ...a}, d); for (const [o, c, op] of stops) el('stop', {offset:o, 'stop-color':c, 'stop-opacity':op}, g); };
+  lin('sh-n', {x1:0, y1:0, x2:0, y2:1}, [[0, '#0B0706', .5], [1, '#0B0706', 0]]);   // shadow falling south from a wall above
+  lin('sh-w', {x1:0, y1:0, x2:1, y2:0}, [[0, '#0B0706', .42], [1, '#0B0706', 0]]);  // shadow falling east from a wall to the left
+  lin('lift', {x1:0, y1:0, x2:1, y2:1}, [[0, '#FFF6E8', .16], [.45, '#FFF6E8', 0], [.6, '#000', 0], [1, '#000', .22]]);   // raised wall top
+  const rg = el('radialGradient', {id:'vig', cx:.5, cy:.5, r:.72}, d);
+  for (const [o, op] of [[.55, 0], [.85, .18], [1, .38]]) el('stop', {offset:o, 'stop-color':'#0B0706', 'stop-opacity':op}, rg);
+  const f = el('filter', {id:'tokshadow', x:'-20%', y:'-20%', width:'140%', height:'150%'}, d);
+  el('feDropShadow', {dx:0, dy:2.2, stdDeviation:2, 'flood-color':'#0B0706', 'flood-opacity':.6}, f);
+  return d; })();
+const hash = (x, y, s) => { let h = Math.imul(2166136261 ^ s, 16777619); h = Math.imul(h ^ (x + 7919), 16777619); h = Math.imul(h ^ (y + 104729), 16777619);
+  h ^= h >>> 13; h = Math.imul(h, 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const strHash = s => [...String(s)].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619), 2166136261) >>> 0;
+const TEX_NAME = [   // first match wins; names are the terrain's own words
+  ['web', /\bweb\b|cobweb/i], ['water', /water|river|mere|pool|pond|channel|stream|brook|canal|flood|lake|\bsea\b|harbou?r|ditch|puddle/i],
+  ['marsh', /reed|marsh|\bbog\b|\bfen\b|mire|swamp|sedge|rushes/i], ['rubble', /heap|rubble|scree|debris|rockfall|boulder|coal pile/i],
+  ['foliage', /tree|woods?\b|woodland|forest|thicket|brush|bush|hedge|alder|willow|copse|bramble|undergrowth|scrub|ivy/i],
+  ['wood', /board|plank|floor(?!.*(earth|stone|flag|dust))|deck|dock|jetty|pier|bridge|door|shel(f|ves)|table|desk|bench|crate|barrel|loft|stall|cart|wagon|hook|gate|boat|punt|timber|beam|prop/i],
+  ['cobble', /cobble|street|lane|square|yard|court|paved|quay/i],
+  ['stone', /stone|flag|step|stair|slab|brick|\bwall|\bwell\b|hearth|ruin|tomb|vault|altar|pillar|column|statue|fountain/i],
+  ['grass', /grass|meadow|field|turf|green|lawn|pasture|heath|moor/i], ['snow', /snow|\bice\b|frost/i],
+  ['earth', /mud|dirt|earth|path|track|road|trail|peat|bank|dike|dyke|ground|soil|garden|clay|cellar floor/i],
+  ['sand', /sand|gravel|shingle|beach|dust|ash/i],
+  ['roof', /roof|house|building|hall|cottage|shed|tower|barn|stable|lodge|shop|\binn\b/i]];
+function texOf(c) {
+  const t = T[c] || {}; if (t.tex) return t.tex === 'none' ? '' : t.tex;
+  const n = t.name || '';
+  if (t.mark === 'roof') return /\bwalls?\b/i.test(n) && !/roof/i.test(n) ? 'stone' : 'roof';
+  if (t.mark === 'planks' || t.mark === 'ladder' || t.mark === 'hatch') return 'wood';
+  if (t.mark === 'stairs' || t.mark === 'chute') return 'stone';
+  if (t.mark === 'reeds' && !/web/i.test(n)) return 'marsh';
+  for (const [k, re] of TEX_NAME) if (re.test(n)) return k;
+  return 'plain';
+}
+// the pattern painters: neutral dark and light marks over the tile's own fill, so one pattern suits every colour
+const DK = '#0B0706', LT = '#FFF6E8';
+const TEX = {   // w = pattern size in squares; draw(p, z, ln, dot) adds the marks once
+  cobble:{w:1, draw(p, z, ln) { for (const [y, xs] of [[0, [0, .5]], [.5, [-.25, .25, .75]]]) for (const x of xs) {
+    el('rect', {x:(x+.04)*z, y:(y+.04)*z, width:.42*z, height:.42*z, rx:.13*z, fill:LT, 'fill-opacity':.05, stroke:DK, 'stroke-opacity':.32, 'stroke-width':.03*z}, p);
+    ln(`M${(x+.1)*z},${(y+.1)*z} q${.15*z},${-.05*z} ${.3*z},0`, LT, .16, .025); } }},
+  stone:{w:2, draw(p, z, ln) { for (const [x, y, w, h] of [[0, 0, 1.2, .7], [1.2, 0, .8, .7], [0, .7, .6, .8], [.6, .7, 1.4, .8], [0, 1.5, 1, .5], [1, 1.5, 1, .5]]) {
+    el('rect', {x:x*z, y:y*z, width:w*z, height:h*z, fill:'none', stroke:DK, 'stroke-opacity':.28, 'stroke-width':.035*z}, p);
+    ln(`M${(x+.04)*z},${(y+h-.05)*z} V${(y+.04)*z} H${(x+w-.05)*z}`, LT, .1, .022); } }},
+  wood:{w:1, draw(p, z, ln) { const j = [.32, .8, .55, .12];
+    for (let k = 0; k < 4; k++) { const y = k*.25;
+      ln(`M0,${y*z} H${z}`, DK, .3, .028); ln(`M${j[k]*z},${y*z} v${.25*z}`, DK, .24, .022);
+      ln(`M0,${(y+.09)*z} q${.3*z},${.03*z} ${.6*z},0 t${.4*z},0`, DK, .08, .014); ln(`M0,${(y+.03)*z} H${z}`, LT, .08, .016); } }},
+  roof:{w:1, draw(p, z, ln) { for (let k = 0; k < 4; k++) { const y = k*.25;
+      ln(`M0,${(y+.25)*z} H${z}`, DK, .34, .032); ln(`M0,${(y+.03)*z} H${z}`, LT, .08, .02);
+      for (const x of k % 2 ? [.25, .75] : [0, .5]) ln(`M${x*z},${y*z} v${.25*z}`, DK, .22, .022); } }},
+  water:{w:2, draw(p, z, ln) { for (const y of [.25, .75, 1.25, 1.75]) { const o = (y*1.7) % .5;
+      ln(`M${(o-.5)*z},${y*z} q${.25*z},${-.09*z} ${.5*z},0 t${.5*z},0 t${.5*z},0 t${.5*z},0 t${.5*z},0`, LT, .2, .026);
+      ln(`M${(o-.25)*z},${(y+.07)*z} q${.25*z},${-.07*z} ${.5*z},0 t${.5*z},0 t${.5*z},0 t${.5*z},0 t${.5*z},0`, DK, .12, .02); } }},
+  marsh:{w:2, draw(p, z, ln) { for (const y of [.5, 1.5]) ln(`M0,${y*z} q${.25*z},${-.06*z} ${.5*z},0 t${.5*z},0 t${.5*z},0 t${.5*z},0`, LT, .12, .022);
+    for (const [x, y] of [[.2, .35], [.9, .2], [1.5, .55], [.5, 1.1], [1.25, 1.3], [1.8, 1.85], [.15, 1.8]])
+      ln(`M${(x-.06)*z},${(y-.16)*z} L${x*z},${y*z} L${(x+.06)*z},${(y-.17)*z} M${x*z},${y*z} V${(y-.2)*z}`, DK, .28, .022); }},
+  grass:{w:2, draw(p, z, ln) { for (const [x, y] of [[.2, .3], [.75, .15], [1.3, .4], [1.75, .2], [.45, .8], [1.05, .95], [1.6, .9], [.15, 1.35], [.7, 1.5], [1.35, 1.6], [1.85, 1.4], [.4, 1.9], [1.1, 1.85]]) {
+      ln(`M${(x-.07)*z},${(y-.12)*z} L${x*z},${y*z} L${(x+.07)*z},${(y-.12)*z} M${x*z},${y*z} V${(y-.15)*z}`, DK, .22, .02);
+      ln(`M${(x+.03)*z},${(y-.02)*z} L${(x+.09)*z},${(y-.12)*z}`, LT, .12, .016); } }},
+  foliage:{w:2, draw(p, z) { for (const [x0, y0, r] of [[.3, .3, .4], [1.1, .25, .45], [1.75, .6, .38], [.55, 1.05, .42], [1.35, 1.15, .46], [.2, 1.7, .4], [1, 1.8, .38], [1.8, 1.75, .4]]) for (const [x, y] of [-2, 0, 2].flatMap(a => [-2, 0, 2].map(b => [x0 + a, y0 + b]))) {
+      el('circle', {cx:x*z, cy:y*z, r:r*z, fill:DK, 'fill-opacity':.09, stroke:DK, 'stroke-opacity':.18, 'stroke-width':.025*z}, p);
+      el('path', {d:`M${(x-r*.6)*z},${(y-r*.2)*z} a${r*.7*z},${r*.7*z} 0 0 1 ${r*.8*z},${-r*.45*z}`, fill:'none', stroke:LT, 'stroke-opacity':.14, 'stroke-width':.03*z, 'stroke-linecap':'round'}, p); } }},
+  earth:{w:2, draw(p, z, ln, dot) { for (let i = 0; i < 22; i++) dot(hash(i, 1, 11)*2, hash(i, 2, 11)*2, .015 + hash(i, 3, 11)*.035, i % 4 ? DK : LT, i % 4 ? .2 : .14); }},
+  sand:{w:2, draw(p, z, ln, dot) { for (let i = 0; i < 40; i++) dot(hash(i, 1, 12)*2, hash(i, 2, 12)*2, .01 + hash(i, 3, 12)*.018, i % 3 ? DK : LT, i % 3 ? .16 : .2); }},
+  snow:{w:2, draw(p, z, ln, dot) { for (let i = 0; i < 26; i++) dot(hash(i, 1, 13)*2, hash(i, 2, 13)*2, .015 + hash(i, 3, 13)*.03, i % 4 ? LT : '#5A6A7A', i % 4 ? .45 : .12); }},
+  rubble:{w:1, draw(p, z) { for (let i = 0; i < 9; i++) { const x = hash(i, 1, 14), y = hash(i, 2, 14), r = .06 + hash(i, 3, 14)*.07;
+      el('path', {d:`M${(x-r)*z},${y*z} l${r*.6*z},${-r*z} l${r*1.1*z},${r*.2*z} l${r*.3*z},${r*.9*z} l${-r*1.1*z},${r*.5*z} Z`, fill:LT, 'fill-opacity':.06, stroke:DK, 'stroke-opacity':.3, 'stroke-width':.02*z, 'stroke-linejoin':'round'}, p); } }},
+  web:{w:1, draw(p, z, ln) { for (const d of [`M0,0 L${z},${z}`, `M${z},0 L0,${z}`, `M${z/2},0 V${z}`, `M0,${z/2} H${z}`]) ln(d, LT, .4, .014);
+      for (const r of [.15, .3, .45]) el('circle', {cx:z/2, cy:z/2, r:r*z, fill:'none', stroke:LT, 'stroke-opacity':.3, 'stroke-width':.012*z}, p); }},
+  plain:{w:2, draw(p, z, ln, dot) { for (let i = 0; i < 14; i++) dot(hash(i, 1, 15)*2, hash(i, 2, 15)*2, .012 + hash(i, 3, 15)*.02, i % 3 ? DK : LT, .1); }},
+};
+function texFill(m, z) {   // one <pattern> per material and tile size, made the first time it is needed
+  const id = `tx-${m}-${z}`;
+  if (!document.getElementById(id) && TEX[m]) {
+    const w = TEX[m].w*z, p = el('pattern', {id, patternUnits:'userSpaceOnUse', x:0, y:0, width:w, height:w}, DEFS);
+    const ln = (d, c, op, sw) => el('path', {d, fill:'none', stroke:c, 'stroke-opacity':op, 'stroke-width':sw*z, 'stroke-linecap':'round'}, p);
+    const dot = (x, y, r, c, op) => { for (const dx of [0, -w, w]) for (const dy of [0, -w, w]) el('circle', {cx:x*z + dx, cy:y*z + dy, r:r*z, fill:c, 'fill-opacity':op}, p); };
+    TEX[m].draw(p, z, ln, dot);
+  }
+  return TEX[m] ? `url(#${id})` : '';
+}
+// seeded detail on one square: r(i) is this square's own random number i (same square = same detail, every build)
+function vary(m, X, Y, z, p, r) {
+  const ln = (d, c, op, sw) => el('path', {d, fill:'none', stroke:c, 'stroke-opacity':op, 'stroke-width':sw*z, 'stroke-linecap':'round', 'stroke-linejoin':'round'}, p);
+  const px = (a, b) => [X + (.18 + a*.64)*z, Y + (.18 + b*.64)*z];   // a point inside the square, clear of its edges
+  el('rect', {x:X, y:Y, width:z, height:z, fill:r(0) < .5 ? DK : LT, 'fill-opacity':.015 + r(1)*.05}, p);   // faint cast of its own
+  const [ax, ay] = px(r(2), r(3)), k = r(4);
+  if ((m === 'stone' || m === 'cobble') && k < .3) ln(`M${ax},${ay} l${.1*z},${.07*z} l${-.03*z},${.1*z} l${.09*z},${.08*z}`, DK, .38, .022);   // crack
+  else if ((m === 'stone' || m === 'cobble') && k < .42) for (const [dx, dy, s] of [[0, 0, .05], [.06, .03, .035], [-.04, .05, .03]]) el('circle', {cx:ax + dx*z, cy:ay + dy*z, r:s*z, fill:'#55703A', 'fill-opacity':.4}, p);   // moss
+  else if (m === 'wood' && k < .3) { el('ellipse', {cx:ax, cy:ay, rx:.07*z, ry:.035*z, fill:'none', stroke:DK, 'stroke-opacity':.35, 'stroke-width':.02*z}, p); el('circle', {cx:ax, cy:ay, r:.015*z, fill:DK, 'fill-opacity':.4}, p); }   // knot
+  else if (m === 'wood' && k < .45) for (const dx of [0, .08]) el('circle', {cx:ax + dx*z, cy:ay, r:.016*z, fill:DK, 'fill-opacity':.45}, p);   // nails
+  else if (m === 'roof' && k < .3) el('rect', {x:X + Math.floor(r(2)*4)*.25*z, y:Y + Math.floor(r(3)*4)*.25*z, width:.25*z, height:.25*z, fill:r(5) < .5 ? DK : LT, 'fill-opacity':.12}, p);   // odd shingle
+  else if (m === 'grass' && k < .3) for (const [dx, dy] of [[0, 0], [.07, .04], [-.05, .06]]) el('circle', {cx:ax + dx*z, cy:ay + dy*z, r:.025*z, fill:r(5) < .5 ? '#F3E4A0' : '#F6F0E8', 'fill-opacity':.7}, p);   // flowers
+  else if ((m === 'grass' || m === 'marsh') && k < .5) ln(`M${ax - .06*z},${ay - .14*z} L${ax},${ay} L${ax + .07*z},${ay - .15*z} M${ax},${ay} V${ay - .18*z}`, DK, .3, .024);   // tuft
+  else if ((m === 'earth' || m === 'sand' || m === 'plain' || m === 'snow') && k < .35) { el('ellipse', {cx:ax, cy:ay, rx:.06*z, ry:.045*z, fill:'#8A8278', 'fill-opacity':.5, stroke:DK, 'stroke-opacity':.3, 'stroke-width':.015*z}, p); ln(`M${ax - .03*z},${ay - .02*z} h${.03*z}`, LT, .3, .012); }   // pebble
+  else if (m === 'water' && k < .35) ln(`M${ax},${ay} h${.14*z}`, LT, .45, .025);   // glint
+  else if (m === 'foliage' && k < .35) el('circle', {cx:ax, cy:ay, r:.2*z, fill:DK, 'fill-opacity':.12}, p);   // deep leaf shade
+  else if (m === 'rubble' && k < .35) el('circle', {cx:ax, cy:ay, r:.05*z, fill:LT, 'fill-opacity':.1}, p);
+}
+// ── Mood presets (Thanawat, Dec 11): one word on the state ("mood": "night") tints the whole map, under the tokens so
+// faces stay clear. A level can have its own ("mood" on the level, e.g. a dark cellar). Moods: day (none), dawn, dusk,
+// night, torchlit, fog, rain, snow. In night / torchlit / dusk, flame tiles, terrain with "light": true and tokens with
+// "light": true (a lantern, a torch, Light cantrip) cast a warm glow. Unknown word = no tint.
+const MOODS = {
+  dawn:    {tint:[['#FF9E6E', .16, 'soft-light'], ['#F7C9A0', .10, 'screen']]},
+  dusk:    {tint:[['#5A2E5E', .30, 'multiply'], ['#FF8A50', .10, 'soft-light']], glow:.5},
+  night:   {tint:[['#1E2C5A', .62, 'multiply']], vig:.35, glow:1},
+  torchlit:{tint:[['#2A1608', .55, 'multiply'], ['#FF9A3C', .12, 'soft-light']], vig:.3, glow:1},
+  fog:     {tint:[['#DDE3E6', .22, 'normal']], fog:true},
+  rain:    {tint:[['#3A4A5E', .32, 'multiply']], rain:true},
+  snow:    {tint:[['#E8F0F8', .18, 'screen']], snow:true},
+};
+const MOOD_ICON = {dawn:'🌅', dusk:'🌆', night:'🌙', torchlit:'🔥', fog:'🌫️', rain:'🌧️', snow:'❄️'};
+const moodOf = () => String(LVL.mood || STATE.mood || '').toLowerCase();
+function drawMood() {
+  const m = MOODS[moodOf()]; if (!m) return;
+  const g = el('g', {'pointer-events':'none'}), W = Cn*Z, H = R*Z;
+  for (const [c, op, bl] of m.tint) el('rect', {x:0, y:0, width:W, height:H, fill:c, 'fill-opacity':op, style:`mix-blend-mode:${bl}`}, g);
+  if (m.vig) el('rect', {x:0, y:0, width:W, height:H, fill:'url(#vig)', 'fill-opacity':m.vig*2.4}, g);
+  if (m.fog) {   // soft drifting banks of mist, placed by the level's own seed
+    if (!document.getElementById('fogblob')) { const rg = el('radialGradient', {id:'fogblob'}, DEFS);
+      for (const [o, op] of [[0, .4], [.6, .16], [1, 0]]) el('stop', {offset:o, 'stop-color':'#F2F5F6', 'stop-opacity':op}, rg); }
+    const sd = strHash(LVL.id), n = Math.ceil(Cn*R/14);
+    for (let i = 0; i < n; i++) el('ellipse', {cx:hash(i, 1, sd)*W, cy:hash(i, 2, sd)*H, rx:(2 + hash(i, 3, sd)*3)*Z, ry:(1.2 + hash(i, 4, sd)*1.6)*Z, fill:'url(#fogblob)'}, g);
+  }
+  if (m.rain || m.snow) {
+    const id = m.rain ? 'mood-rain' : 'mood-snow';
+    if (!document.getElementById(id)) { const p = el('pattern', {id, patternUnits:'userSpaceOnUse', width:Z*2, height:Z*2}, DEFS);
+      for (let i = 0; i < (m.rain ? 9 : 16); i++) { const x = hash(i, 1, 21)*Z*2, y = hash(i, 2, 21)*Z*2;
+        if (m.rain) for (const [dx, dy] of [[0, 0], [-2*Z, 0], [0, -2*Z], [-2*Z, -2*Z]]) el('path', {d:`M${x+dx},${y+dy} l${-Z*.12},${Z*.42}`, stroke:'#E4EEF8', 'stroke-opacity':.4, 'stroke-width':Z*.025, 'stroke-linecap':'round'}, p);
+        else for (const [dx, dy] of [[0, 0], [-2*Z, 0], [0, -2*Z], [-2*Z, -2*Z]]) el('circle', {cx:x+dx, cy:y+dy, r:Z*(.025 + hash(i, 3, 21)*.03), fill:'#FFFFFF', 'fill-opacity':.75}, p); } }
+    el('rect', {x:0, y:0, width:W, height:H, fill:`url(#${id})`}, g);
+  }
+  if (m.glow) {   // warm light pools round fires, lit terrain and anyone carrying a light
+    if (!document.getElementById('glow')) { const rg = el('radialGradient', {id:'glow'}, DEFS);
+      for (const [o, op] of [[0, .55], [.35, .3], [1, 0]]) el('stop', {offset:o, 'stop-color':'#FFC274', 'stop-opacity':op}, rg); }
+    const src = [];
+    for (let y = 0; y < R; y++) for (let x = 0; x < Cn; x++) { const t = T[M[y][x]] || {}; if (t.mark === 'flame' || t.light) src.push([x + .5, y + .5, +t.light > 1 ? +t.light : 3]); }
+    for (const t of tokens) if (t.light && onLv(t) && t.x !== undefined) { const s = t.size || 1; src.push([t.x + s/2, t.y + s/2, +t.light > 1 ? +t.light : 4]); }
+    for (const [x, y, r] of src) el('circle', {cx:x*Z, cy:y*Z, r:r*Z, fill:'url(#glow)', 'fill-opacity':m.glow, style:'mix-blend-mode:screen'}, g);
+  }
+}
+// wall shadows: soft bands cast south and east from impassable squares and one-sided walls (map only, under the grid lines)
+function wallShadows(p) {
+  const blk = (x, y) => y >= 0 && x >= 0 && y < R && x < Cn && M[y][x] !== ' ' && moveKind(M[y][x]) === 'block';
+  for (let y = 0; y < R; y++) for (let x = 0; x < Cn; x++) {
+    const c = M[y][x]; if (c === ' ' || moveKind(c) === 'block') continue;
+    const X = x*Z, Y = y*Z, n = blk(x, y - 1) || wallsOf(c).includes('n') || wallsOf((M[y-1] || '')[x]).includes('s');
+    const w = blk(x - 1, y) || wallsOf(c).includes('w') || wallsOf((M[y] || '')[x-1]).includes('e');
+    if (n) el('rect', {x:X, y:Y, width:Z, height:Z*.4, fill:'url(#sh-n)'}, p);
+    if (w) el('rect', {x:X, y:Y, width:Z*.32, height:Z, fill:'url(#sh-w)'}, p);
+    if (!n && !w && blk(x - 1, y - 1)) el('path', {d:`M${X},${Y} h${Z*.3} L${X},${Y + Z*.3} Z`, fill:'#0B0706', 'fill-opacity':.22}, p);
+  }
+}
 // terrain: one tile painter, used for the map and for the legend swatches
-function tile(c, x, y, z, p) {
-  const t = T[c] || {fill:'#22403F'}, X = x*z, Y = y*z;
+function tile(c, x, y, z, p, solo) {
+  if (c === ' ') {   // unmapped square of an extended map (Dec 2): dim and hatched, nobody can go there
+    el('rect', {x:x*z, y:y*z, width:z, height:z, fill:'#2E2925', 'fill-opacity':.55}, p);
+    el('path', {d:`M${x*z},${y*z+z} L${x*z+z},${y*z}`, stroke:'#F3E4D6', 'stroke-opacity':.08, 'stroke-width':z*.04}, p);
+    return;
+  }
+  const t = T[c] || {fill:'#2E2925'}, X = x*z, Y = y*z;
   el('rect', {x:X, y:Y, width:z, height:z, fill:t.fill}, p);
+  const mat = texOf(c), tf = mat && texFill(mat, z);   // Dec 11: material texture, then this square's own seeded detail
+  if (tf) el('rect', {x:X, y:Y, width:z, height:z, fill:tf}, p);
+  if (mat) { const sd = solo ? 7 : strHash(LVL.id) & 0xffff; vary(mat, X, Y, z, p, i => hash(x, y, sd*16 + i)); }
   if (t.dot) el('circle', {cx:X+z/2, cy:Y+z/2, r:z*.28, fill:t.dot}, p);
   if (t.mark === 'reeds') for (const dx of [.25, .5, .75]) el('path', {d:`M${X+dx*z},${Y+z*.85} q${(dx-.5)*z*.23},-${z*.35} ${(dx-.5)*z*.36},-${z*.6}`, stroke:t.ink, 'stroke-width':z*.057, fill:'none', 'stroke-linecap':'round'}, p);
   if (t.mark === 'planks') el('path', {d:`M${X},${Y+z/2} H${X+z}`, stroke:t.ink, 'stroke-width':z*.034, opacity:.6}, p);
@@ -229,32 +471,258 @@ function tile(c, x, y, z, p) {
   if (t.mark === 'stake') el('circle', {cx:X+z/2, cy:Y+z/2, r:z*.18, fill:t.ink}, p);
   if (t.mark === 'ladder') el('path', {d:`M${X+z*.3},${Y+z*.09} V${Y+z*.91} M${X+z*.7},${Y+z*.09} V${Y+z*.91} M${X+z*.3},${Y+z*.33} H${X+z*.7} M${X+z*.3},${Y+z*.66} H${X+z*.7}`, stroke:t.ink, 'stroke-width':z*.057}, p);
   if (t.mark === 'flame') el('path', {d:`M${X+z/2},${Y+z*.18} C${X+z*.85},${Y+z*.5} ${X+z*.75},${Y+z*.82} ${X+z/2},${Y+z*.82} C${X+z*.25},${Y+z*.82} ${X+z*.15},${Y+z*.5} ${X+z/2},${Y+z*.18} Z`, fill:t.ink}, p);
+  // Ways between levels (Dec 10): stairs, a trapdoor / wall hatch, a chute. "dir" on the terrain = the way DOWN (n, s, e, w; default s).
+  if (t.mark === 'stairs') {   // treads that darken toward the bottom of the flight, with a pale nosing on each
+    const d = t.dir || 's', n = 4, horiz = d === 'n' || d === 's';
+    for (let i = 0; i < n; i++) {
+      const k = d === 's' || d === 'e' ? i : n - 1 - i, f = k / n;   // 0 = top step
+      const r = horiz ? {x:X, y:Y + i*z/n, width:z, height:z/n} : {x:X + i*z/n, y:Y, width:z/n, height:z};
+      el('rect', {...r, fill:'#000', 'fill-opacity':.08 + f*.42}, p);
+      const e = d === 's' ? r.y : d === 'n' ? r.y + r.height : d === 'e' ? r.x : r.x + r.width;   // nosing on the upper edge
+      el('path', {d:horiz ? `M${X+z*.06},${e} H${X+z*.94}` : `M${e},${Y+z*.06} V${Y+z*.94}`, stroke:t.ink || '#F3E4D6', 'stroke-width':z*.05, 'stroke-opacity':.9 - f*.4, 'stroke-linecap':'round'}, p);
+    }
+    el('rect', {x:X + z*.03, y:Y + z*.03, width:z*.94, height:z*.94, fill:'none', stroke:'#120C0A', 'stroke-opacity':.5, 'stroke-width':z*.04}, p);
+  }
+  if (t.mark === 'hatch') {   // a small wooden door with an iron frame and a ring pull
+    const m = z*.16;
+    el('rect', {x:X+m, y:Y+m, width:z-2*m, height:z-2*m, rx:z*.04, fill:'#7A5634', stroke:'#1A120C', 'stroke-width':z*.07}, p);
+    for (const f of [.39, .61]) el('path', {d:`M${X+z*f},${Y+m+z*.04} V${Y+z-m-z*.04}`, stroke:'#3A2614', 'stroke-width':z*.035}, p);
+    for (const f of [.3, .7]) el('path', {d:`M${X+m},${Y+z*f} H${X+z-m}`, stroke:'#1A120C', 'stroke-width':z*.06}, p);
+    el('circle', {cx:X+z*.5, cy:Y+z*.5, r:z*.085, fill:'none', stroke:t.ink || '#C9A65A', 'stroke-width':z*.045}, p);
+  }
+  if (t.mark === 'chute') {   // the dark mouth of a chute, its boards running into it, and spilled coal
+    el('path', {d:`M${X+z*.12},${Y+z*.08} H${X+z*.88} L${X+z*.74},${Y+z*.56} H${X+z*.26} Z`, fill:'#0E0A08', stroke:t.ink || '#C9A65A', 'stroke-width':z*.04, 'stroke-linejoin':'round'}, p);
+    for (const f of [.38, .5, .62]) el('path', {d:`M${X+z*(f+(f-.5)*.7)},${Y+z*.1} L${X+z*f},${Y+z*.54}`, stroke:t.ink || '#C9A65A', 'stroke-opacity':.45, 'stroke-width':z*.025}, p);
+    for (const [a, b, r] of [[.3, .72, .07], [.5, .8, .085], [.68, .7, .06], [.42, .9, .05], [.6, .9, .055]]) el('circle', {cx:X+z*a, cy:Y+z*b, r:z*r, fill:'#151110', stroke:'#4A4440', 'stroke-width':z*.015}, p);
+  }
+  // Impassable squares are darkened (Thanawat, Dec 8): a dark filter over the whole tile, marks included, so walls read at a glance.
+  // Part of the tile painter, so the legend swatch gets exactly the same filter.
+  if (moveKind(c) === 'block') el('rect', {x:X, y:Y, width:z, height:z, fill:BLOCK_SHADE, 'fill-opacity':BLOCK_SHADE_OP}, p);
+  if (moveKind(c) === 'block') el('rect', {x:X, y:Y, width:z, height:z, fill:'url(#lift)'}, p);   // Dec 11: raised wall top, lit from the top left
+  if (solo) passMark(c, x, y, z, p, true);
+  if (solo) wallMark(c, x, y, z, p, true);
 }
+// Impassable / climb-over marks (Thanawat, Dec 6): a solid wall must read differently from a low wall at a glance.
+// block = a bold dark line traced round the edge of each run of impassable squares (like a wall line, no fill or
+// hatch; his sketch on the Moot Hall's south wall); climb = a thin pale dashed line round climbable squares (parapets,
+// tables). Lines go only where the neighbour is a different kind, so a whole building gets one outline. On the map they
+// are drawn in one layer over all tiles, on the square boundaries; the legend swatch (solo) draws all four edges inset.
+const BLOCK_SHADE = '#0B0706', BLOCK_SHADE_OP = .5;   // Dec 8: dark filter on impassable tiles (see tile())
+const PASS = {block:{stroke:'#120C0A', 'stroke-opacity':.9, w:.09}, climb:{stroke:'#F3E4D6', 'stroke-opacity':.8, w:.05, dash:[.16, .11]}};
+// Wall on one side of a square (Thanawat, Dec 10): terrain "wall": "s" (any of n, e, s, w) draws the same bold
+// impassable line on that edge only, and nobody moves across it (e.g. a hatch in a wall: in from the lane, not through to the house).
+const wallsOf = c => ((T[c] || {}).wall || '').toLowerCase();
+function wallMark(c, x, y, z, p, solo) {
+  const w = wallsOf(c); if (!w) return;
+  const X = x*z, Y = y*z, s = PASS.block, o = solo ? z*s.w/2 : 0;
+  const att = {stroke:s.stroke, 'stroke-opacity':s['stroke-opacity'], 'stroke-width':z*s.w*(solo ? 1 : 1.25), 'stroke-linecap':'square'};
+  if (w.includes('n')) el('line', {x1:X, y1:Y+o, x2:X+z, y2:Y+o, ...att}, p);
+  if (w.includes('s')) el('line', {x1:X, y1:Y+z-o, x2:X+z, y2:Y+z-o, ...att}, p);
+  if (w.includes('w')) el('line', {x1:X+o, y1:Y, x2:X+o, y2:Y+z, ...att}, p);
+  if (w.includes('e')) el('line', {x1:X+z-o, y1:Y, x2:X+z-o, y2:Y+z, ...att}, p);
+}
+function edgeBlocked(x, y, dx, dy) {   // a one-sided wall between (x, y) and (x+dx, y+dy), either square's side
+  const has = (X, Y, sd) => wallsOf((M[Y] || '')[X]).includes(sd);
+  if (dy === 1 && (has(x, y, 's') || has(x + dx, y + 1, 'n'))) return true;
+  if (dy === -1 && (has(x, y, 'n') || has(x + dx, y - 1, 's'))) return true;
+  if (dx === 1 && (has(x, y, 'e') || has(x + 1, y + dy, 'w'))) return true;
+  if (dx === -1 && (has(x, y, 'w') || has(x - 1, y + dy, 'e'))) return true;
+  return false;
+}
+function passMark(c, x, y, z, p, solo) {
+  const k = moveKind(c), s = PASS[k]; if (!s) return;
+  const X = x*z, Y = y*z, w = z*s.w, o = solo ? w/2 : 0;
+  const nb = (dx, dy) => (M[y+dy] || [])[x+dx];
+  const other = (dx, dy) => solo || (nb(dx, dy) !== undefined && nb(dx, dy) !== ' ' && moveKind(nb(dx, dy)) !== k);
+  const att = {stroke:s.stroke, 'stroke-opacity':s['stroke-opacity'], 'stroke-width':w, 'stroke-linecap':'square', ...(s.dash ? {'stroke-dasharray':`${z*s.dash[0]} ${z*s.dash[1]}`, 'stroke-linecap':'butt'} : {})};
+  if (other(0, -1)) el('line', {x1:X, y1:Y+o, x2:X+z, y2:Y+o, ...att}, p);
+  if (other(0, 1)) el('line', {x1:X, y1:Y+z-o, x2:X+z, y2:Y+z-o, ...att}, p);
+  if (other(-1, 0)) el('line', {x1:X+o, y1:Y, x2:X+o, y2:Y+z, ...att}, p);
+  if (other(1, 0)) el('line', {x1:X+z-o, y1:Y, x2:X+z-o, y2:Y+z, ...att}, p);
+}
+let SECTIONS = [], gReach, gTok, gPick, gLink;
+function buildGrid() {   // draws the current level's grid (Dec 10: rebuilt when the level tab changes)
+M = LVL.map; R = M.length; Cn = M[0].length; SECTIONS = LVL.sections || [];
+svg.replaceChildren();
+MG = RULER ? Z*.6 : Z*.12;
+svg.setAttribute('viewBox', `${-MG} ${-MG} ${Cn*Z+MG*(RULER ? 1 : 2)} ${R*Z+MG*(RULER ? 1 : 2)}`);
+svg.style.minWidth = Math.max(780, Cn*30) + 'px';
 const gT = el('g', {});
 for (let y = 0; y < R; y++) for (let x = 0; x < Cn; x++) tile(M[y][x], x, y, Z, gT);
+wallShadows(el('g', {'pointer-events':'none'}));   // Dec 11: soft shadows cast south and east by walls
+// wall lines go in after the grid (below), so the grid's thin lines never cut them
 const gG = el('g', {stroke:'#2B1B17', 'stroke-opacity':.22, 'stroke-width':1});
 for (let x = 0; x <= Cn; x++) el('line', {x1:x*Z, y1:0, x2:x*Z, y2:R*Z}, gG);
 for (let y = 0; y <= R; y++) el('line', {x1:0, y1:y*Z, x2:Cn*Z, y2:y*Z}, gG);
+const gW = el('g', {'pointer-events':'none'});   // impassable / climb edge lines (Dec 6)
+for (const k of ['climb', 'block']) for (let y = 0; y < R; y++) for (let x = 0; x < Cn; x++) if (moveKind(M[y][x]) === k) passMark(M[y][x], x, y, Z, gW);
+for (let y = 0; y < R; y++) for (let x = 0; x < Cn; x++) wallMark(M[y][x], x, y, Z, gW);
+el('rect', {x:0, y:0, width:Cn*Z, height:R*Z, fill:'url(#vig)', 'pointer-events':'none'});   // Dec 11: vignette round the map edges (under the tokens)
+drawMood();   // Dec 11: mood preset (STATE.mood or the level's own mood) tints the ground, under the tokens
 // coordinate ruler
 const gR = el('g', {'font-family':'Nunito, sans-serif', 'font-weight':800, 'font-size':Z*.32, fill:'#F3E4D6', 'text-anchor':'middle'});
-for (let x = 0; x < Cn; x++) el('text', {x:x*Z+Z/2, y:-MG*.32}, gR).textContent = colName(x);
-for (let y = 0; y < R; y++) el('text', {x:-MG/2, y:y*Z+Z/2+Z*.11}, gR).textContent = y + 1;
-for (const l of STATE.labels || []) {
+if (RULER) { for (let x = 0; x < Cn; x++) el('text', {x:x*Z+Z/2, y:-MG*.32}, gR).textContent = colName(x);
+for (let y = 0; y < R; y++) el('text', {x:-MG/2, y:y*Z+Z/2+Z*.11}, gR).textContent = y + 1; }
+// Map sections (Thanawat, Dec 2): when someone leaves the grid, extend_map.py joins a new section onto it.
+// Each section gets a dashed gold outline and a small name tag in its top-left corner; unmapped squares are ' '.
+if (SECTIONS.length > 1) {
+  const gS = el('g', {'pointer-events':'none'});
+  for (const s of SECTIONS) {
+    el('rect', {x:s.x*Z+1.5, y:s.y*Z+1.5, width:s.w*Z-3, height:s.h*Z-3, fill:'none', stroke:'#E8C15A', 'stroke-width':3, 'stroke-dasharray':'10 7', 'stroke-opacity':.8, rx:3}, gS);
+    const txt = (s.new ? '✦ ' : '') + s.name.toUpperCase(), w = txt.length*Z*.17 + Z*.5;
+    el('rect', {x:s.x*Z+6, y:s.y*Z+6, width:w, height:Z*.42, rx:Z*.21, fill:'#2B1B17', 'fill-opacity':.82}, gS);
+    el('text', {x:s.x*Z+6+w/2, y:s.y*Z+6+Z*.3, 'text-anchor':'middle', fill:'#E8C15A', 'font-size':Z*.24, 'font-weight':800, 'letter-spacing':1, 'font-family':'Nunito, sans-serif'}, gS).textContent = txt;
+  }
+}
+for (const l of LVL.labels || []) {
   const t = el('text', {x:l.x*Z, y:l.y*Z, fill:l.color||'#F3E4D6', 'font-size':l.size||14, 'font-family':'Nunito, sans-serif', 'font-weight':800, 'letter-spacing':1.5, 'text-anchor':l.anchor||'start', 'paint-order':'stroke', stroke:'#2B1B17', 'stroke-width':3, 'stroke-opacity':.5});
   t.textContent = l.text;
 }
-const gTok = el('g', {}), gPick = el('g', {'pointer-events':'none'});
+gReach = el('g', {'pointer-events':'none'}); gTok = el('g', {filter:'url(#tokshadow)'}); gLink = el('g', {}); gPick = el('g', {'pointer-events':'none'});
+drawLinks();
+}
+const sectionAt = (x, y) => SECTIONS.length > 1 ? (SECTIONS.find(s => x >= s.x && x < s.x + s.w && y >= s.y && y < s.y + s.h) || {}).name : '';
+// Move & sprint reach (Thanawat, Nov 24): tap a token on the map to shade every square it can reach with its
+// speed (move) and with a Dash (sprint, double). 5e 2014 (PHB 190-191): 5 ft squares, diagonals 5 ft; difficult terrain,
+// climbing, swimming and crawling each cost 1 extra ft per ft (they add up; two kinds of difficult terrain don't);
+// walls block. Another creature's space is difficult terrain (Dec 6): an ally's or neutral's can be passed, a hostile's
+// can't (even unconscious) unless the two are 2+ size categories apart; you can't end in anyone's space.
+// The dead are objects, not creatures: they neither block nor slow (token "dead": true, or "dead"/"slain"/"killed" in a
+// down token's note or conds). A down token without that counts as alive and unconscious.
+// Terrain: "move": "block" | "difficult" | "climb" | "swim" on a terrain entry (else read from its name).
+// Token: "speed" (ft, default 30), optional "climb" / "swim" / "fly" speeds (ft); conditions can drop speed to 0.
+const ZERO = /grappled|restrained|unconscious|asleep|paralyzed|petrified|stunned|bound/i;
+function moveKind(c) {
+  if (c === ' ') return 'block';   // unmapped
+  const t = T[c] || {};
+  if (t.move) return t.move;
+  const n = t.name || '';
+  if (/\bblocks?\b|impassable|solid rock/i.test(n)) return 'block';
+  if (/difficult/i.test(n)) return 'difficult';
+  if (/deep water|swim/i.test(n)) return 'swim';
+  if (/\bclimb/i.test(n)) return 'climb';
+  return '';
+}
+// Plain words for the tap bar and legend (Dec 6): "impassable" vs "climb over" so "blocks" is never ambiguous.
+function passWord(c, legend) {
+  const k = moveKind(c);
+  const w = {block:'⛔ impassable', climb:'🧗 climb over (costs double)', difficult:'difficult terrain (costs double)', swim:'🌊 swim (costs double)'}[k];
+  if (!w) return '';
+  const n = (T[c] || {}).name || '';
+  if (k === 'difficult' && /difficult/i.test(n)) return '';   // already says so
+  return ' · ' + w;
+}
+const SIZES = ['tiny', 'small', 'medium', 'large', 'huge', 'gargantuan'];
+const sizeCat = t => { const i = SIZES.indexOf(String(t.creature_size || '').toLowerCase()); return i >= 0 ? i : 2 + Math.max(0, (t.size || 1) - 1); };
+const isDead = t => !!t.down && (t.dead === true || t.dead !== false && /\b(dead|slain|killed|corpse)\b/i.test([t.note, ...(t.conds || []), t.health].join(' ')));
+// Asleep / unconscious but alive (Thanawat, Dec 8): drawn as a normal living token, no cross, no grey; status word Asleep or Unconscious.
+// The cross and the grey are only for the dead.
+const isOut = t => !!t.down && !isDead(t);
+const outWord = t => /sleep/i.test([...(t.conds || []), t.note].join(' ')) ? 'Asleep' : 'Unconscious';
+const foes = (a, b) => a.side === 'foe' && b.side !== 'foe' && b.side !== 'neutral' || b.side === 'foe' && a.side !== 'foe' && a.side !== 'neutral';   // neutrals step aside for anyone
+function speedOf(t) {
+  const c = (t.conds || []).join(' ');
+  if (t.down || ZERO.test(c)) return {walk:0, why:(t.down ? 'down' : (t.conds.find(x => ZERO.test(x)) || '').toLowerCase())};
+  const walk = +t.speed || (t.fly ? 0 : 30);
+  return {walk: Math.max(walk, +t.fly || 0), fly: +t.fly > 0, climb: +t.climb > 0, swim: +t.swim > 0, crawl: /prone/i.test(c), noDash: /incapacitated/i.test(c), assumed: !t.speed && !t.fly};
+}
+function reachOf(t) {
+  const s = speedOf(t), sz = t.size || 1, max = s.walk * (s.noDash ? 1 : 2);
+  const cost = new Map(), K = (x, y) => x + ',' + y;
+  if (!max) return {s, cost};
+  const others = tokens.filter(o => o !== t && !isDead(o) && lvOf(o) === lvOf(t));   // the unconscious still fill their space
+  const occ = (x, y) => others.filter(o => x >= o.x && x < o.x + (o.size||1) && y >= o.y && y < o.y + (o.size||1));
+  function step(x, y) {   // ft to move the token's top-left onto (x, y); null if it can't stand or pass there
+    let difficult = false, climb = false, swim = false;
+    for (let dy = 0; dy < sz; dy++) for (let dx = 0; dx < sz; dx++) {
+      const X = x + dx, Y = y + dy;
+      if (X < 0 || Y < 0 || X >= Cn || Y >= R) return null;
+      const k = moveKind(M[Y][X]);
+      if (k === 'block' && !s.fly) return null;
+      if (!s.fly) { if (k === 'difficult') difficult = true; if (k === 'climb' && !s.climb) climb = true; if (k === 'swim' && !s.swim) swim = true; }
+      for (const o of occ(X, Y)) {
+        if (foes(t, o) && Math.abs(sizeCat(t) - sizeCat(o)) < 2) return null;   // hostile space: no way through
+        difficult = true;                                                         // anyone else's space: difficult terrain
+      }
+    }
+    return 5 * (1 + difficult + climb + swim + s.crawl);
+  }
+  cost.set(K(t.x, t.y), 0);
+  const q = [[0, t.x, t.y]];
+  while (q.length) {
+    q.sort((a, b) => a[0] - b[0]); const [c, x, y] = q.shift();
+    if (c > cost.get(K(x, y))) continue;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      if (!dx && !dy) continue;
+      let wb = false; for (let a = 0; a < sz; a++) for (let b = 0; b < sz; b++) if (edgeBlocked(x + a, y + b, dx, dy)) wb = true;
+      if (wb) continue;   // one-sided wall (Dec 10)
+      const st = step(x + dx, y + dy); if (st === null) continue;
+      const nc = c + st, k = K(x + dx, y + dy);
+      if (nc <= max && (!cost.has(k) || nc < cost.get(k))) { cost.set(k, nc); q.push([nc, x + dx, y + dy]); }
+    }
+  }
+  for (const k of [...cost.keys()]) {   // can't end a move in someone else's space
+    const [x, y] = k.split(',').map(Number); let taken = false;
+    for (let dy = 0; dy < sz; dy++) for (let dx = 0; dx < sz; dx++) if (occ(x + dx, y + dy).length) taken = true;
+    if (taken) cost.delete(k);
+  }
+  return {s, cost};
+}
+let reachFor = null, reachMap = null;
+function showReach(id) {
+  gReach.replaceChildren(); reachFor = id; reachMap = null;
+  const t = byId[id]; if (!t || t.x === undefined || !onLv(t)) return;
+  const {s, cost} = reachOf(t), sz = t.size || 1; reachMap = cost;
+  for (const [k, c] of cost) {
+    const [x, y] = k.split(',').map(Number); if (x === t.x && y === t.y) continue;
+    const near = c <= s.walk;
+    el('rect', {x:x*Z+2, y:y*Z+2, width:Z*sz-4, height:Z*sz-4, rx:5, fill:near ? '#7CD0FF' : '#D9B8FF', 'fill-opacity':near ? .5 : .4,
+      stroke:near ? '#BFE8FF' : '#EBDDFF', 'stroke-opacity':.9, 'stroke-width':near ? 2 : 1.8, 'stroke-dasharray':near ? 'none' : '4 3'}, gReach);
+  }
+  const bar = document.getElementById('reachbar'); bar.hidden = false; bar.replaceChildren();
+  const who = document.createElement('b'); who.textContent = (t.short_name || t.name) + ': '; bar.appendChild(who);
+  const txt = document.createElement('span'); bar.appendChild(txt);
+  if (!s.walk) txt.textContent = `can't move right now (${s.why || 'speed 0'}).`;
+  else txt.innerHTML = `<i class="rk mv"></i>move ${s.walk} ft${s.noDash ? '' : ` · <i class="rk sp"></i>sprint (Dash) ${s.walk*2} ft`}${s.fly ? ' · flying' : ''}${s.crawl ? ' · prone: crawling costs double' : ''}${s.assumed ? ' · speed assumed 30 ft' : ''}`;
+  const x = document.createElement('button'); x.className = 'rkbtn'; x.textContent = '✕ Hide'; x.onclick = hideReach; bar.appendChild(x);
+}
+function hideReach() { gReach.replaceChildren(); reachFor = null; reachMap = null; document.getElementById('reachbar').hidden = true; draw(); }
+function toggleReach(id) { if (reachFor === id) hideReach(); else { showReach(id); draw(); } }
+function reachWord(x, y) {
+  if (!reachMap) return '';
+  const t = byId[reachFor], c = reachMap.get(x + ',' + y), w = speedOf(t).walk;
+  return c === undefined || c === 0 ? '' : (c <= w ? `${t.short_name || t.name} can move here` : `${t.short_name || t.name} can sprint here`);
+}
+// name tooltip (Thanawat, Dec 9): resting the mouse on a token for 2 seconds shows the character's name.
+// Mouse only, so taps on a phone keep their usual square popup and sheet.
+const hovTip = document.createElement('div'); hovTip.className = 'hovname'; hovTip.setAttribute('aria-hidden', 'true'); document.body.appendChild(hovTip);
+let hovTimer = null;
+function hideHov() { clearTimeout(hovTimer); hovTimer = null; hovTip.classList.remove('on'); }
+function hoverName(g, t) {
+  g.addEventListener('pointerenter', e => {
+    if (e.pointerType !== 'mouse') return; hideHov();
+    hovTimer = setTimeout(() => {
+      if (!g.isConnected) return; const b = g.getBoundingClientRect();
+      hovTip.textContent = t.name + (isDead(t) ? ' (down)' : '');
+      hovTip.style.left = (b.left + b.width/2) + 'px'; hovTip.style.top = Math.max(b.top - 6, 30) + 'px'; hovTip.classList.add('on');
+    }, 2000);
+  });
+  g.addEventListener('pointerleave', hideHov);
+  g.addEventListener('pointerdown', hideHov);
+}
+window.addEventListener('scroll', hideHov, true);
 // tap a square to see its name (e.g. C10) so moves can be called out exactly
 let picked = null;
 function pickSquare(x, y) {
   picked = [x, y]; gPick.replaceChildren();
-  const X = x*Z, Y = y*Z, name = sq(x, y), w = Z*1.3, ty = y === 0 ? Y+Z+4 : Y-Z*.62-4;
+  const X = x*Z, Y = y*Z, name = lvTag(LVL) + sq(x, y), w = Math.max(Z*1.3, name.length*Z*.21 + Z*.3), ty = y === 0 ? Y+Z+4 : Y-Z*.62-4;
   el('rect', {x:X+1.5, y:Y+1.5, width:Z-3, height:Z-3, fill:'#E8C15A', 'fill-opacity':.25, stroke:'#E8C15A', 'stroke-width':3, rx:4}, gPick);
   el('rect', {x:X+Z/2-w/2, y:ty, width:w, height:Z*.62, rx:Z*.31, fill:'#2B1B17'}, gPick);
   el('text', {x:X+Z/2, y:ty+Z*.43, 'text-anchor':'middle', fill:'#E8C15A', 'font-size':Z*.36, 'font-weight':800, 'font-family':'Nunito, sans-serif'}, gPick).textContent = name;
-  const here = tokens.filter(t => x >= t.x && x < t.x + (t.size||1) && y >= t.y && y < t.y + (t.size||1)).map(t => t.name);
+  // everyone in the square, living first, then the fallen marked (down) (Dec 5)
+  const here = tokens.filter(t => onLv(t) && x >= t.x && x < t.x + (t.size||1) && y >= t.y && y < t.y + (t.size||1)).sort((a, b) => isDead(a) - isDead(b)).map(t => isDead(t) ? t.name + ' (down)' : isOut(t) ? t.name + ' (' + outWord(t).toLowerCase() + ')' : t.name);
   document.getElementById('sqname').textContent = name;
-  document.getElementById('sqinfo').textContent = [(T[M[y][x]] || {}).name, ...here].filter(Boolean).join(' · ');
+  document.getElementById('sqinfo').textContent = [reachWord(x, y), M[y][x] === ' ' ? 'Not mapped yet' : (T[M[y][x]] || {}).name + passWord(M[y][x]), linkWord(x, y), sectionAt(x, y), ...here].filter(Boolean).join(' · ');
 }
 svg.addEventListener('click', e => {
   const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
@@ -269,29 +737,36 @@ function token(t) {
   if (t.id === STATE.active) el('circle', {class:'halo', cx, cy, r:r+7, fill:'none', stroke:'#E8C15A', 'stroke-width':5}, g);
   el('circle', {cx, cy:cy+3, r, fill:'#000', opacity:.25}, g);   // flat drop shadow
   const id = 'c' + t.id, cp = el('clipPath', {id}, g); el('circle', {cx, cy, r}, cp);
-  if (FACE[t.img]) el('image', {href:FACE[t.img], x:cx-r, y:cy-r, width:2*r, height:2*r, 'clip-path':`url(#${id})`, preserveAspectRatio:'xMidYMid slice', opacity:t.invisible ? .45 : 1, style:t.down ? 'filter:grayscale(1)' : ''}, g);
+  if (FACE[t.img]) el('image', {href:FACE[t.img], x:cx-r, y:cy-r, width:2*r, height:2*r, 'clip-path':`url(#${id})`, preserveAspectRatio:'xMidYMid slice', opacity:t.invisible ? .45 : 1, style:isDead(t) ? 'filter:grayscale(1)' : ''}, g);
   else { el('circle', {cx, cy, r, fill:'#F8EEE4'}, g); el('text', {x:cx, y:cy+5, 'text-anchor':'middle', fill:'#2B1B17', 'font-size':14*sc, 'font-weight':800, 'font-family':'Nunito, sans-serif'}, g).textContent = t.short; }
   el('circle', {cx, cy, r, fill:'none', stroke:KIND[kind(t)][1], 'stroke-width':t.id === selected ? 5 : 3.5, 'stroke-dasharray':t.invisible ? '5 4' : 'none'}, g);
-  if (t.count > 1) {   // a group (mob) token: ×N badge on the upper right
-    const bx = cx + r*.62, by = cy - r*.78, w = 12 + 7*String(t.count).length;
-    el('rect', {x:bx-w/2, y:by-9, width:w, height:18, rx:9, fill:'#2B1B17'}, g);
-    el('text', {x:bx, y:by+4.5, 'text-anchor':'middle', fill:'#fff', 'font-size':12, 'font-weight':800, 'font-family':'Nunito, sans-serif'}, g).textContent = '×' + t.count;
-  }
-  if (t.down) el('path', {d:`M${cx-r*.6},${cy-r*.6} L${cx+r*.6},${cy+r*.6} M${cx+r*.6},${cy-r*.6} L${cx-r*.6},${cy+r*.6}`, stroke:'#B4463E', 'stroke-width':4, 'stroke-linecap':'round'}, g);
+  if (isDead(t)) el('path', {d:`M${cx-r*.6},${cy-r*.6} L${cx+r*.6},${cy+r*.6} M${cx+r*.6},${cy-r*.6} L${cx-r*.6},${cy+r*.6}`, stroke:'#B4463E', 'stroke-width':4, 'stroke-linecap':'round'}, g);
   g.addEventListener('click', e => { e.stopPropagation(); select(t.id); pickSquare(t.x, t.y); openSheet(t.id); });
+  hoverName(g, t);
   g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(t.id); openSheet(t.id); } });
+  // range toggle: a tiny rivet set into the token's ring at bottom right, in the ring's own color; it only brightens
+  // on hover / focus or while the range shows, so it stays out of the way (Thanawat, Nov 24)
+  if (t.down) return;   // no toggle on the fallen
+  const on = reachFor === t.id, bx = cx + r*.707, by = cy + r*.707;
+  const b = el('g', {class:'rktog', style:'cursor:pointer', tabindex:0, role:'button', 'aria-pressed':on, 'aria-label':(on ? 'Hide' : 'Show') + ' move and sprint range for ' + t.name}, gTok);
+  el('circle', {cx:bx, cy:by, r:12, fill:'transparent'}, b);   // tap target, invisible
+  if (on) el('circle', {cx:bx, cy:by, r:7, fill:'#7CD0FF', opacity:.35}, b);
+  el('circle', {class:'rkdot', cx:bx, cy:by, r:on ? 4 : 3.2, fill:on ? '#BFE8FF' : KIND[kind(t)][1], stroke:on ? '#fff' : '#F3E4D6', 'stroke-width':1, 'stroke-opacity':on ? .9 : .3}, b);
+  b.addEventListener('click', e => { e.stopPropagation(); toggleReach(t.id); });
+  b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggleReach(t.id); } });
 }
 function pic(t, cls) {
   const d = document.createElement('div'); d.className = cls; d.style.setProperty('--side', sideCol(t));
   if (PORT[t.img]) { const i = document.createElement('img'); i.src = PORT[t.img]; i.alt = ''; d.appendChild(i); } else d.textContent = t.short;
   return d;
 }
-const WORDF = {'Unhurt': 1, 'Scratched': .8, 'Bloodied': .45, 'Badly hurt': .2, 'Down': 0};
+const WORDF = {'Unhurt': 1, 'Scratched': .8, 'Bloodied': .45, 'Badly hurt': .2, 'Down': 0, 'Asleep': 1, 'Unconscious': 0};
 function hpBar(t, box) {  // strip cards: a bar that shifts green, amber, red as they get hurt.
   // Party: exact numbers inside. Everyone else: only a hint (the health word), from `health`, or from `hp` with the numbers hidden; no data = Unhurt.
   let f, txt;
   if (sheetOf(t) && t.hp) { const [c, m] = String(t.hp).split('/').map(Number); f = c/m; txt = `❤️ ${c}/${m}`; }
   else {
+    if (isOut(t)) { const o = outWord(t); f = o === 'Asleep' && t.health in WORDF && t.health !== 'Down' ? WORDF[t.health] : WORDF[o]; f = Math.max(0, Math.min(1, f)); const b = mk('div', 'hp' + (f <= .25 ? ' low' : f <= .5 ? ' mid' : ''), null, box); b.title = o; mk('i', null, null, b).style.width = f*100 + '%'; mk('b', null, '💤 ' + o, b); return; }
     let w = t.down ? 'Down' : t.health;
     if (!w && t.hp) { const [c, m] = String(t.hp).split('/').map(Number), r = c/m; w = r >= 1 ? 'Unhurt' : r > .5 ? 'Scratched' : r > .25 ? 'Bloodied' : r > 0 ? 'Badly hurt' : 'Down'; }
     w = w in WORDF ? w : 'Unhurt'; f = WORDF[w]; txt = (w === 'Down' ? '🖤 ' : '❤️ ') + w;
@@ -306,22 +781,22 @@ function health(t, box) {  // allies: exact HP and a bar; foes and others: a wor
     const b = document.createElement('div'); b.className = 'bar'; const i = document.createElement('i');
     i.style.width = Math.max(0, Math.min(100, c/m*100)) + '%'; if (c/m <= .5) i.className = 'low'; b.appendChild(i); box.appendChild(b);
     const n = document.createElement('div'); n.className = 'hpn'; n.textContent = `${c} / ${m} HP`; box.appendChild(n);
-  } else if (t.health) {
+  } else if (t.health && !(isOut(t) && t.health === 'Down')) {
     const w = document.createElement('span'); w.className = 'word w' + Math.max(0, WORDS.indexOf(t.health)); w.textContent = t.health; box.appendChild(w);
   }
+  if (isOut(t)) { const w = document.createElement('span'); w.className = 'word w0'; w.textContent = '💤 ' + outWord(t); box.appendChild(w); }   // alive, just out (Dec 8)
 }
 function strip() {
   const s = document.getElementById('strip'); s.replaceChildren();
   const ai = order.indexOf(STATE.active);
   order.forEach((id, k) => {
     const t = byId[id], c = document.createElement('div');
-    c.className = 'tc k-' + kind(t) + (id === STATE.active ? ' now' : '') + (id === selected ? ' sel' : '') + (k < ai ? ' done' : '') + (t.down ? ' down' : '');
+    c.className = 'tc k-' + kind(t) + (id === STATE.active ? ' now' : '') + (id === selected ? ' sel' : '') + (k < ai ? ' done' : '') + (isDead(t) ? ' down' : '');
     c.style.setProperty('--side', sideCol(t)); c.tabIndex = 0; c.setAttribute('role', 'button');
     mk('div', 'band', KIND[kind(t)][0], c);
     if (!EXPLORE) { const o = document.createElement('span'); o.className = 'ord'; o.textContent = k + 1; c.appendChild(o); }
     { const w = document.createElement('div'); w.className = 'pw'; w.appendChild(pic(t, 'pic'));
       if (t.ac && t.ac !== '?') mk('span', 'cb ac', '🛡️' + t.ac, w).title = 'Armor Class';
-      if (t.count > 1) mk('span', 'cnt', '×' + t.count, w).title = t.count + ' of them';
       c.appendChild(w); }
     const n = document.createElement('div'); n.className = 'nm'; n.textContent = t.short_name || t.name; c.appendChild(n);
     const rl = (sheetOf(t) || {}).role || t.role; if (rl) { const e = document.createElement('div'); e.className = 'rl'; e.textContent = rl; c.appendChild(e); }
@@ -343,7 +818,7 @@ function spot() {
   if (t.role) { const r = document.createElement('div'); r.className = 'role'; r.textContent = t.role; sp.appendChild(r); }
   const hb = document.createElement('div'); hb.style.cssText = 'width:100%;display:grid;gap:6px;justify-items:center'; health(t, hb); sp.appendChild(hb);
   const st = document.createElement('div'); st.className = 'stats';
-  for (const [p, k] of [[t.x !== undefined && ('At ' + sq(t.x, t.y)), ''], [t.ac && t.ac !== '?' && ('AC ' + t.ac), ''], [t.speed && (t.speed + ' ft'), ''], ...(t.conds||[]).map(c => [c, ' cond']), ...(t.tags||[]).map(c => [c, ' fx'])].filter(a => a[0])) { const e = document.createElement('span'); e.className = 'pill' + k; e.textContent = p; st.appendChild(e); }
+  for (const [p, k] of [[t.x !== undefined && ('At ' + sqOf(t)), ''], [t.ac && t.ac !== '?' && ('AC ' + t.ac), ''], [t.speed && (t.speed + ' ft'), ''], ...(t.conds||[]).map(c => [c, ' cond']), ...(t.tags||[]).map(c => [c, ' fx'])].filter(a => a[0])) { const e = document.createElement('span'); e.className = 'pill' + k; e.textContent = p; st.appendChild(e); }
   sp.appendChild(st);
   if (t.note) { const n = document.createElement('p'); n.className = 'note'; n.textContent = t.note; sp.appendChild(n); }
   if (sheetOf(t)) { const b = document.createElement('button'); b.className = 'sheetbtn'; b.textContent = '📜 Open character sheet'; b.onclick = () => openSheet(t.id); sp.appendChild(b); }
@@ -386,9 +861,10 @@ function item(x, p, extra, off) {
 }
 const LV = ['Cantrip', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th'];
 const KINDS = [['action', '⚔️ Action'], ['bonus', '⚡ Bonus action'], ['reaction', '🔁 Reaction'], ['free', '🎯 Free · no action needed'], ['rest', '🏕️ Out of combat · rests & rituals']];
-function dialogShell(dlg, sh, picSrc, title, sub, side) {
+function dialogShell(dlg, sh, picSrc, title, sub, side, fullSrc) {
   sh.replaceChildren();
-  const hd = mk('div', 'shhead', null, sh), pc = mk('div', 'pic', picSrc ? null : '🎒', hd);
+  const hd = mk('div', 'shhead', null, sh), pc = mk(fullSrc ? 'button' : 'div', 'pic', picSrc ? null : '🎒', hd);
+  if (fullSrc) { pc.type = 'button'; pc.title = 'See the full picture'; pc.setAttribute('aria-label', 'See the full picture of ' + title); pc.onclick = () => showFull(fullSrc, title); }
   if (side) pc.style.borderColor = side;
   if (picSrc) { const i = mk('img', '', null, pc); i.src = picSrc; i.alt = ''; }
   const nm = mk('div', '', null, hd); mk('h2', '', title, nm); mk('div', 'sub', sub || '', nm);
@@ -398,11 +874,11 @@ function openSheet(id) {
   const t = byId[id], c = sheetOf(t) || {}, dlg = document.getElementById('sheet');
   if (!t) return;
   const sh = document.getElementById('sh');
-  dialogShell(dlg, sh, PORT[t.img], t.name, c.role || t.role, sideCol(t));
+  dialogShell(dlg, sh, PORT[t.img], t.name, c.role || t.role, sideCol(t), FULL[t.img]);
   if (!PORT[t.img]) sh.querySelector('.shhead .pic').textContent = t.short || '';
   if (!sheetOf(t)) { const hb = mk('div', null, null, sh); hb.style.cssText = 'padding:12px 16px 0;max-width:320px'; hpBar(t, hb); }
   const ps = mk('div', 'shstats', null, sh);
-  for (const v of [sheetOf(t) && t.hp && (t.hp + ' HP'), t.x !== undefined && ('At ' + sq(t.x, t.y)), t.ac && t.ac !== '?' && ('AC ' + t.ac), t.speed && (t.speed + ' ft'), ...(c.stats || [])].filter(Boolean)) mk('span', 'pill', v, ps);
+  for (const v of [sheetOf(t) && t.hp && (t.hp + ' HP'), t.x !== undefined && ('At ' + sqOf(t)), t.ac && t.ac !== '?' && ('AC ' + t.ac), t.speed && (t.speed + ' ft'), ...(c.stats || [])].filter(Boolean)) mk('span', 'pill', v, ps);
   if (t.note) mk('p', 'shnote', t.note, sh);
   if ((t.conds && t.conds.length) || (t.tags && t.tags.length)) {
     const nf = mk('div', 'shstats now-fx', null, sh); nf.style.display = 'grid';
@@ -504,9 +980,16 @@ function openJournal() {
     const fold = (label, xs, done) => { if (!xs.length) return; const d = mk('details', 'book', null, body), s = mk('summary', '', null, d); mk('span', '', `${label} (${xs.length})`, s); for (const e of xs) jitem(e, d, done); };
     fold('⏸️ On hold', hold, false);
     fold('🗃️ Older loose ends', older, false);
-    if (k === 'main') {
-      const done = JOURNAL.done || [], chapters = [...new Set(done.map(e => e.chapter || 'Earlier'))];
-      for (const ch of chapters) fold('✅ Done · ' + ch, done.filter(e => (e.chapter || 'Earlier') === ch), true);
+    // completed entries stay listed (Thanawat, Dec 8): every tab folds its own done entries under ✅ Done
+    if (k !== 'main') fold('✅ Done', all.filter(e => e.status === 'done'), true);
+    else {
+      // one Done section (Thanawat, Dec 10): finished main quests and past milestones together, a subheading per chapter, newest first
+      const done = [...all.filter(e => e.status === 'done'), ...(JOURNAL.done || []).slice().reverse()];
+      const ch = e => e.chapter || 'Earlier', chapters = [...new Set(done.map(ch))];
+      if (done.length) {
+        const d = mk('details', 'book', null, body), s = mk('summary', '', null, d); mk('span', '', `✅ Done (${done.length})`, s);
+        for (const c of chapters) { if (chapters.length > 1) mk('div', 'jch', c, d); for (const e of done.filter(e => ch(e) === c)) jitem(e, d, true); }
+      }
     }
     if (JOURNAL.asof) mk('p', 'asof', 'As of ' + JOURNAL.asof, body);
   }
@@ -522,22 +1005,150 @@ if (JOURNAL && JOURNAL.main) {
   if (m) { mk('h2', '', (m.icon ? m.icon + ' ' : '') + m.title, jc); if (m.next) { const l = mk('div', 'jline', null, jc); mk('b', '', 'Next:', l); mk('span', '', m.next, l); } }
   const cnt = mk('div', 'stats', null, jc); cnt.style.justifyContent = 'flex-start';
   for (const [k, n] of [['main', 'main'], ['side', 'side'], ['loose', 'loose ends']]) mk('span', 'pill', `${(JOURNAL[k] || []).filter(e => e.status !== 'done').length} ${n}`, cnt);
-  const b = mk('button', 'sheetbtn', '📜 Open journal', jc); b.onclick = openJournal;
+  const b = mk('button', 'sheetbtn jbtn', '📜 Open journal', jc); b.onclick = openJournal;
 }
 if (SCENE) { document.getElementById('hero').hidden = false; document.getElementById('heroimg').src = SCENE; document.getElementById('heroimg').alt = STATE.scene_alt || STATE.title; }
 document.getElementById('sheet').addEventListener('click', e => { if (e.target.id === 'sheet') e.target.close(); });  // tap outside to close
 
-function draw() { gTok.replaceChildren(); for (const t of tokens) if (t.id !== selected) token(t); if (byId[selected]) token(byId[selected]); strip(); }
-function select(id) { selected = id; draw(); }
+// Layers (Thanawat, Dec 5): nobody living is ever hidden, whatever the order of STATE.tokens.
+// Draw order: 1) the fallen who lie alone in a square, full size; 2) the living, one full token per square;
+// 3) the selected token; 4) badges tucked in the corners of the square: a living creature that shares a square with
+// another (an owl on a shoulder) perches top-left in full color, and the fallen under anyone lie bottom-left, small,
+// grey and crossed out. Tapping a square lists everyone in it, living first.
+// ---------- levels (Thanawat, Dec 10) ----------
+function sqHint() {
+  const n = lvTag(LVL) + sq(Math.min(2, Cn - 1), Math.min(9, R - 1));
+  document.getElementById('sqname').textContent = 'Tap a square';
+  document.getElementById('sqinfo').textContent = `to see its name, like ${n}, then use it in your orders, like "I move to ${n}".`;
+}
+function setRuler(on) {
+  RULER = on; try { localStorage.setItem('dndRuler', on ? '1' : '0'); } catch (e) {}
+  const b = document.getElementById('rulerbtn'); b.setAttribute('aria-pressed', on); b.textContent = on ? '🔠 Hide grid letters' : '🔠 Show grid letters';
+  reachFor = null; reachMap = null; document.getElementById('reachbar').hidden = true; buildGrid(); draw();
+}
+document.getElementById('rulerbtn').addEventListener('click', () => setRuler(!RULER));
+function setLevel(id, redraw = true, pick) {
+  const l = lvById[id]; if (!l || l === LVL) { if (pick) pickSquare(...pick); return; }
+  LVL = l; reachFor = null; reachMap = null; picked = null; document.getElementById('reachbar').hidden = true; hideHov();
+  buildGrid(); buildLegend(); sqHint();
+  if (redraw) draw();
+  if (pick) pickSquare(...pick);
+  scrollToTok(byId[selected] && onLv(byId[selected]) ? byId[selected] : pick ? {x:pick[0], y:pick[1], level:l.id} : null);
+}
+const linkAt = (x, y) => (LVL.links || []).find(k => k.x === x && k.y === y && lvById[k.to]);
+function linkWord(x, y) { const k = linkAt(x, y); return k ? `🪜 ${k.label || (lvDown(LVL, lvById[k.to]) ? 'Down' : 'Up')} to ${lvById[k.to].name}` : ''; }
+function arrival(k) {   // the square you arrive on: tx/ty on the link, else the matching link back on the other level
+  if (k.tx !== undefined) return [k.tx, k.ty];
+  const back = (lvById[k.to].links || []).find(b => b.to === LVL.id); return back ? [back.x, back.y] : null;
+}
+// the stair tag (Dec 10, moved off the tile the same day: Thanawat couldn't see the chute under it): a small gold pill
+// beside the square, on a wall side where there is one, with a pointer to the square, an arrow (down / up) and the level's name
+function linkTag(p, cx, cy, z, txt, down, go, side) {
+  const fs = z*.17, w = txt ? txt.length*fs*.64 + z*.44 : z*.42, hh = z*.34;
+  let x0 = cx - w/2, y0 = cy - hh/2;   // pill box; side = which side of the square (cx, cy = the square's centre) it sits on
+  if (side === 'e') x0 = cx + z/2 + z*.1; else if (side === 'w') x0 = cx - z/2 - z*.1 - w;
+  else if (side === 'n') y0 = cy - z/2 - z*.08 - hh; else if (side === 's') y0 = cy + z/2 + z*.08;
+  const g = el('g', go ? {class:'lvlink', style:'cursor:pointer', tabindex:0, role:'button', 'aria-label':'Go to ' + txt} : {}, p);
+  const pt = {e:`M${x0+1},${cy-hh*.3} L${cx+z/2-z*.02},${cy} L${x0+1},${cy+hh*.3} Z`, w:`M${x0+w-1},${cy-hh*.3} L${cx-z/2+z*.02},${cy} L${x0+w-1},${cy+hh*.3} Z`,
+              n:`M${cx-hh*.3},${y0+hh-1} L${cx},${cy-z/2+z*.02} L${cx+hh*.3},${y0+hh-1} Z`, s:`M${cx-hh*.3},${y0+1} L${cx},${cy+z/2-z*.02} L${cx+hh*.3},${y0+1} Z`}[side];
+  el('rect', {x:x0, y:y0 + 1.5, width:w, height:hh, rx:hh/2, fill:'#000', opacity:.3}, g);
+  if (pt) el('path', {d:pt, fill:'#E8C15A', stroke:'#2B1B17', 'stroke-width':z*.03, 'stroke-linejoin':'round'}, g);
+  el('rect', {x:x0, y:y0, width:w, height:hh, rx:hh/2, fill:'#E8C15A', stroke:'#2B1B17', 'stroke-width':z*.03}, g);
+  const my = y0 + hh/2, ax = txt ? x0 + z*.2 : x0 + w/2, a = z*.085;
+  el('path', {d:down ? `M${ax-a},${my-a*.6} L${ax+a},${my-a*.6} L${ax},${my+a*.9} Z` : `M${ax-a},${my+a*.6} L${ax+a},${my+a*.6} L${ax},${my-a*.9} Z`, fill:'#2B1B17'}, g);
+  if (txt) el('text', {x:ax + z*.14, y:my + fs*.36, fill:'#2B1B17', 'font-size':fs, 'font-weight':800, 'letter-spacing':.4, 'font-family':'Nunito, sans-serif'}, g).textContent = txt.toUpperCase();
+  if (go) { g.addEventListener('click', e => { e.stopPropagation(); go(); }); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); }
+  return g;
+}
+function tagSide(k, txt) {   // "side" on the link wins; else a wall side (e, w, n, s order) with room for the tag; else the top
+  if (k.side) return k.side;
+  const w = txt.length*Z*.17*.64 + Z*.44 + Z*.12;
+  const ok = (dx, dy) => { const c = (M[k.y+dy] || [])[k.x+dx]; return c !== undefined && moveKind(c) === 'block'; };
+  for (const [s, dx, dy] of [['e', 1, 0], ['w', -1, 0], ['n', 0, -1], ['s', 0, 1]]) if (ok(dx, dy) && (s !== 'e' || (Cn - k.x - 1)*Z >= w) && (s !== 'w' || k.x*Z >= w)) return s;
+  return k.y > 0 ? 'n' : 's';
+}
+function drawLinks() {
+  for (const k of LVL.links || []) {
+    const to = lvById[k.to]; if (!to) continue;
+    linkTag(gLink, k.x*Z + Z/2, k.y*Z + Z/2, Z, to.tag || to.name, lvDown(LVL, to), () => setLevel(k.to, true, arrival(k)), tagSide(k, to.tag || to.name));
+    // a thin gold ring round the square itself, so it's clear which square the tag belongs to
+    el('rect', {x:k.x*Z + 2, y:k.y*Z + 2, width:Z - 4, height:Z - 4, rx:4, fill:'none', stroke:'#E8C15A', 'stroke-width':2, 'stroke-opacity':.85, 'stroke-dasharray':'5 3', 'pointer-events':'none'}, gLink);
+  }
+}
+// tabs above the map: one per level, with small faces of who is on it (party first, the one acting in gold)
+function drawTabs() {
+  const bar = document.getElementById('lvtabs'); if (!MULTI || CHARS) return;
+  bar.hidden = false; bar.replaceChildren();
+  for (const l of LEVELS) {
+    const b = mk('button', 'lvtab', null, bar); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', l === LVL);
+    const nm = mk('span', 'lvn', null, b); mk('b', '', (l.icon ? l.icon + ' ' : '') + l.name, nm);
+    if (l.z) mk('small', '', l.z < 0 ? `${-l.z} ft down` : `${l.z} ft up`, nm);
+    const who = tokens.filter(t => lvOf(t) === l.id && t.x !== undefined && !isDead(t)).sort((a, c) => RANK2(a) - RANK2(c));
+    const f = mk('span', 'lvfaces', null, b);
+    for (const t of who.slice(0, 6)) {
+      const s = mk('span', 'lvface' + (t.id === STATE.active ? ' now' : ''), null, f); s.style.setProperty('--side', KIND[kind(t)][1]); s.title = t.name;
+      if (FACE[t.img]) { const i = mk('img', '', null, s); i.src = FACE[t.img]; i.alt = t.name; } else s.textContent = t.short || '';
+    }
+    if (who.length > 6) mk('span', 'lvmore', '+' + (who.length - 6), f);
+    if (!who.length) mk('span', 'lvempty', 'nobody here', f);
+    b.setAttribute('aria-label', l.name + ': ' + (who.map(t => t.name).join(', ') || 'nobody'));
+    b.onclick = () => setLevel(l.id);
+  }
+}
+const RANK2 = t => (t.id === STATE.active ? 0 : 1) * 10 + (kind(t) === 'party' ? 0 : kind(t) === 'ally' ? 1 : kind(t) === 'foe' ? 3 : 2);
+function covers(t, x, y) { const s = t.size || 1; return x >= t.x && x < t.x + s && y >= t.y && y < t.y + s; }
+function sqsOf(t) { const s = t.size || 1, a = []; for (let i = 0; i < s; i++) for (let j = 0; j < s; j++) a.push(i + t.x + ',' + (t.y + j)); return a; }
+function layers() {
+  const rank = t => (t.id === selected ? 0 : t.id === STATE.active ? 1 : 2) * 10 + (t.small ? 5 : 0) + (kind(t) === 'party' ? 0 : 1);
+  const live = tokens.filter(t => onLv(t) && !isDead(t)).sort((a, b) => rank(a) - rank(b)), main = [], perch = [], full = [], badge = [], held = new Set();
+  for (const t of live) { const s = sqsOf(t); if (s.some(k => held.has(k))) perch.push(t); else { main.push(t); s.forEach(k => held.add(k)); } }
+  for (const t of tokens.filter(t => onLv(t) && isDead(t))) { const s = sqsOf(t); if (s.some(k => held.has(k))) badge.push(t); else { full.push(t); s.forEach(k => held.add(k)); } }
+  return {full, main, perch, badge};
+}
+const PERCH_SLOTS = [[.25, .25], [.5, .17], [.17, .5]], BADGE_SLOTS = [[.22, .78], [.5, .84], [.17, .55], [.5, .16]];   // fractions of Z
+function badge(t, slots, i, dead) {
+  const [fx, fy] = slots[i % slots.length], rb = Z*(dead ? .19 : .25), cx = t.x*Z + fx*Z, cy = t.y*Z + fy*Z, on = t.id === selected;
+  const g = el('g', {class:dead ? 'corpse' : 'perch', style:'cursor:pointer', tabindex:0, role:'button', 'aria-label':t.name + (dead ? ' (down)' : '')}, gTok);
+  if (!dead && t.id === STATE.active) el('circle', {class:'halo', cx, cy, r:rb+4, fill:'none', stroke:'#E8C15A', 'stroke-width':3}, g);
+  el('circle', {cx, cy:cy+1.5, r:rb+1, fill:'#000', opacity:.3}, g);
+  const id = 'cb' + t.id, cp = el('clipPath', {id}, g); el('circle', {cx, cy, r:rb}, cp);
+  if (FACE[t.img]) el('image', {href:FACE[t.img], x:cx-rb, y:cy-rb, width:2*rb, height:2*rb, 'clip-path':`url(#${id})`, preserveAspectRatio:'xMidYMid slice', opacity:dead ? .7 : 1, style:dead ? 'filter:grayscale(1)' : ''}, g);
+  else el('circle', {cx, cy, r:rb, fill:dead ? '#9A8F88' : '#F8EEE4'}, g);
+  el('circle', {cx, cy, r:rb, fill:'none', stroke:on ? '#E8C15A' : KIND[kind(t)][1], 'stroke-width':on ? 3 : dead ? 1.6 : 2.4, opacity:dead && !on ? .8 : 1}, g);
+  if (dead) { const d = rb*.55; el('path', {d:`M${cx-d},${cy-d} L${cx+d},${cy+d} M${cx+d},${cy-d} L${cx-d},${cy+d}`, stroke:'#B4463E', 'stroke-width':2.2, 'stroke-linecap':'round'}, g); }
+  g.addEventListener('click', e => { e.stopPropagation(); select(t.id); pickSquare(t.x, t.y); openSheet(t.id); });
+  hoverName(g, t);
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(t.id); openSheet(t.id); } });
+}
+function draw() {
+  hideHov(); gTok.replaceChildren(); const L = layers(), ps = {}, bs = {}, next = (m, t) => (m[t.x + ',' + t.y] = (m[t.x + ',' + t.y] ?? -1) + 1);
+  for (const t of L.full) if (t.id !== selected) token(t);
+  for (const t of L.main) if (t.id !== selected) token(t);
+  const s = byId[selected]; if (s && (L.main.includes(s) || L.full.includes(s))) token(s);
+  for (const t of L.perch) badge(t, PERCH_SLOTS, next(ps, t), false);
+  for (const t of L.badge) badge(t, BADGE_SLOTS, next(bs, t), true);
+  strip(); drawTabs();
+}
+// picking someone who is on another level (a strip card) switches the map to their level (Dec 10)
+function select(id) { selected = id; const t = byId[id]; if (MULTI && t && t.x !== undefined && !onLv(t)) setLevel(lvOf(t), false); draw(); }
 
-const lg = document.getElementById('legend'), used = new Set(M.join(''));
-for (const k in T) if (used.has(k)) { const d = document.createElement('div'); const sv = el('svg', {class:'tile', viewBox:'0 0 30 30', 'aria-hidden':'true'}, d); tile(k, 0, 0, 30, sv); const s = document.createElement('span'); s.textContent = T[k].name; d.appendChild(s); lg.appendChild(d); }
+function buildLegend() {   // the current level's terrain (Dec 10)
+const lg = document.getElementById('legend'), used = new Set(M.join('')); lg.replaceChildren();
+for (const k in T) if (used.has(k)) { const d = document.createElement('div'); const sv = el('svg', {class:'tile', viewBox:'0 0 30 30', 'aria-hidden':'true'}, d); tile(k, 0, 0, 30, sv, true); const s = document.createElement('span'); s.textContent = T[k].name + passWord(k, true); d.appendChild(s); lg.appendChild(d); }
+for (const [cl, n] of [['mv', 'Tap the small dot on a token\'s ring: squares it can reach with a normal move'], ['sp', 'Squares it can reach with a sprint (Dash)']]) { const d = document.createElement('div'); d.innerHTML = '<i class="rk ' + cl + '"></i><span></span>'; d.lastChild.textContent = n; lg.appendChild(d); }
 for (const [c, n] of [['#3E6B6A', 'Party ring'], ['#B4463E', 'Foe ring'], ['#C99A4A', STATE.neutralLabel || 'Others'], ...(EXPLORE ? [] : [['#E8C15A', 'Whose turn it is']])]) { const d = document.createElement('div'); d.innerHTML = '<span class="sw"></span><span></span>'; d.firstChild.style.cssText = `background:transparent;border:3px solid ${c};border-radius:50%`; d.lastChild.textContent = n; lg.appendChild(d); }
+if (MULTI) { const d = document.createElement('div'), sv = el('svg', {class:'tile', viewBox:'0 0 30 30', 'aria-hidden':'true'}, d); linkTag(sv, 15, 15, 30, '', true, null, ''); const s = document.createElement('span'); s.textContent = 'Gold tag beside a stair, hatch or chute (dashed gold square): it leads to another level; tap the tag to go there'; d.appendChild(s); lg.appendChild(d); }
+}
 document.getElementById('title').textContent = STATE.title;
 document.getElementById('round').textContent = EXPLORE ? (STATE.time || 'Exploring') : 'Round ' + STATE.round;
+{ const mw = String(STATE.mood || '').toLowerCase(); if (MOODS[mw]) document.getElementById('round').textContent += ' · ' + MOOD_ICON[mw] + ' ' + mw[0].toUpperCase() + mw.slice(1); }
 document.getElementById('strip').setAttribute('aria-label', EXPLORE ? 'In this scene' : 'Turn order');
 document.getElementById('status').innerHTML = STATE.status;
 document.getElementById('striplabel').textContent = CHARS ? 'Characters' : EXPLORE ? 'In this scene' : 'Turn order';
 if (CHARS) { document.querySelector('.main').style.display = 'none'; document.getElementById('strip').classList.add('grid'); }
+// open on the level of whoever is acting (combat) or selected, else the first party member's (Dec 10)
+if (MULTI) { const o = byId[STATE.active] || byId[STATE.selected] || tokens.find(t => sheetOf0(t) && t.x !== undefined); LVL = lvById[STATE.level_open] || (o && o.x !== undefined ? lvById[lvOf(o)] : MAIN_LV); }
+buildGrid(); buildLegend(); if (MULTI) sqHint();
+if (RULER) { const b = document.getElementById('rulerbtn'); b.setAttribute('aria-pressed', true); b.textContent = '🔠 Hide grid letters'; }
 draw();
 </script>

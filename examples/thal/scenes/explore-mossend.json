@@ -101,12 +101,28 @@
    "conds": []
   },
   {
-   "id": "horses",
-   "name": "Riding horses",
-   "short_name": "Horses",
-   "count": 3,
+   "id": "horses1",
+   "name": "Horse 1",
+   "short_name": "Horse 1",
    "img": "horses",
-   "short": "HS",
+   "short": "H1",
+   "side": "ally",
+   "x": 0,
+   "y": 8,
+   "size": 2,
+   "role": "The grey, the bay and the brown",
+   "tags": [],
+   "note": "Standing guard round Wren and Turnip at the landing.",
+   "conds": [],
+   "creature_size": "large",
+   "speed": 60
+  },
+  {
+   "id": "horses2",
+   "name": "Horse 2",
+   "short_name": "Horse 2",
+   "img": "horses",
+   "short": "H2",
    "side": "ally",
    "x": 3,
    "y": 8,
@@ -114,7 +130,26 @@
    "role": "The grey, the bay and the brown",
    "tags": [],
    "note": "Standing guard round Wren and Turnip at the landing.",
-   "conds": []
+   "conds": [],
+   "creature_size": "large",
+   "speed": 60
+  },
+  {
+   "id": "horses3",
+   "name": "Horse 3",
+   "short_name": "Horse 3",
+   "img": "horses",
+   "short": "H3",
+   "side": "ally",
+   "x": 5,
+   "y": 8,
+   "size": 2,
+   "role": "The grey, the bay and the brown",
+   "tags": [],
+   "note": "Standing guard round Wren and Turnip at the landing.",
+   "conds": [],
+   "creature_size": "large",
+   "speed": 60
   },
   {
    "id": "odda",
@@ -408,5 +443,6 @@
    "mark": "planks"
   }
  },
- "selected": "thal"
+ "selected": "thal",
+ "mood": "dawn"
 }

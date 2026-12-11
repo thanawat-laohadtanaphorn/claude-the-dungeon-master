@@ -33,13 +33,19 @@ Tap any character for their panel (spells, abilities, gear and bag), or open the
 
 ## What you get
 
-- 🗺️ **Scene map** for every fight and scene: a top-down 5 ft grid with named squares (C10), terrain and a legend, portrait cards, and a built-in quest journal. **Combat mode** shows turn order and who's acting; **exploring mode** shows who's in the scene.
+- 🗺️ **Scene map** for every fight and scene: a top-down 5 ft grid with named squares (C10), textured terrain with light and shadow, a legend, portrait cards, and a built-in quest journal. **Combat mode** shows turn order and who's acting; **exploring mode** shows who's in the scene.
+  - 👣 **Move reach:** tap the dot on a token's ring to see every square it can reach with a move or a sprint, by the 2014 rules (difficult terrain, climbing, swimming, who blocks whom).
+  - 🏚️ **Levels:** cellars, upper floors and roofs get their own tabs, linked by stairs, ladders, hatches and chutes.
+  - 🧭 **The map grows:** when someone leaves the edge, a new section is joined on, so nobody is ever "off the map".
+  - 🌙 **Mood:** dawn, dusk, night, torchlight, fog, rain or snow, with glowing fires and lamps after dark.
+  - 🐺 **One token per creature,** never a ×N stack, and nobody living is ever hidden under a corpse.
 - 📜 **Main quests with direction:** by default every main quest has 3 stages and at least one twist, the first is about your hero, and later ones are about a companion or familiar. Before each one, Claude interviews you (you can change any of these defaults there) and drafts the whole quest in a hidden DM file, so the story never drifts.
 - ✨ **Rare, meaningful magic:** spell scrolls and magic items come only from the story, never from shops, 1 to 2 of each per main quest. Each one is tied to a person, place or event, so every new spell or item has a story behind it. (A default you can change.)
 - 📖 **Quest journal** to track your quests: main quests, side quests and loose ends, each with what you know so far, the next step, where it leads and who's involved. Finished quests fold into Done, chapter by chapter. It's built into every scene map, and it only holds what your character knows, so there are no spoilers.
 - 🧵 **Thread naming** that tracks where you are: `3.2. Thal at Coldhearth` = main quest 3, second thread.
 - 🔁 **New episodes open themselves**: after about 20 turns (or at a new stage), Claude closes at a calm point and has the project's coordinator start the next thread with a full recap of HP, slots, position and quests. You just keep playing.
-- ⚔️ **Turn-by-turn combat:** your party acts one character at a time, and Claude waits for your orders. Enemies act on their own.
+- ⚔️ **Turn-by-turn combat:** your party acts one character at a time, and a turn only ends when you say "end turn". After each action Claude shows what's left (action, bonus action, movement, reaction). Enemies act on their own, and Claude warns you before an area spell would catch your own side.
+- 📖 **Story first:** fights come mostly when the story calls for them, with the occasional ambush to keep the world alive.
 - ⚖️ **Rules kept honest:** 5e 2014 (SRD 5.1). Anything illegal is flagged before the roll, with legal options.
 - 📋 **Party state file:** one JSON file holds HP, slots, resources and positions, and the map is built from it.
 - 🖼️ **One picture for every character:** Claude finds one on the internet (public-domain paintings or freely licensed photos, with credits), or you give it a picture you found or made yourself. For important NPCs, Claude shows a few options for you to pick from. That one picture is shown two ways: as a **portrait** (a face crop on the map's tokens and cards) and as a **figure** (the whole picture, opened from every linked name in the story). It's reused whenever that character returns.
